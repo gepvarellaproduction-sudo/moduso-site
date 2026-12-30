@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nettuno · prova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..900;1,700..900&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0A0A0A;--ivory:#F5F5F0;--pulse:#6E6BFF;--signal:#C8FF57;--px:clamp(1.25rem,5vw,3rem)}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}html,body{overflow-x:clip}
+body{background:var(--void);color:var(--ivory);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100dvh}
+h1,h2,h3{letter-spacing:-.03em;font-weight:800;line-height:1.05}em{font-style:italic;color:#9c9aff}.hidden{display:none!important}
+.demo{background:var(--signal);color:var(--void);font-weight:700;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px var(--px);border-bottom:1px solid rgba(245,245,240,.1)}
+.top a{color:rgba(245,245,240,.7);text-decoration:none;font-weight:600;font-size:.85rem}.top .wm{color:var(--ivory);font-weight:900;font-size:1.05rem}.top .wm i{color:var(--pulse);font-style:normal}
+main{max-width:760px;margin:0 auto;padding:2.4rem var(--px) 5rem}
+.orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FA8FF,#3B3FBF);box-shadow:0 0 22px rgba(110,107,255,.6);margin-bottom:1.2rem}
+.eye{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9c9aff;margin-bottom:.7rem}
+h1{font-size:clamp(2.1rem,7vw,3.2rem)}.sub{color:rgba(245,245,240,.65);margin-top:.8rem}
+.steps{display:flex;gap:.5rem;margin:1.8rem 0 1.4rem}.steps span{flex:1;height:4px;border-radius:9px;background:rgba(245,245,240,.14)}.steps span.on{background:var(--signal)}
+.card{background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);border-radius:20px;padding:1.5rem;margin-top:1rem}
+label{display:block;font-size:.8rem;font-weight:700;margin:1rem 0 .35rem}label:first-child{margin-top:0}
+input,textarea,select{width:100%;background:rgba(245,245,240,.07);border:1px solid rgba(245,245,240,.2);border-radius:12px;padding:.85rem 1rem;color:var(--ivory);font:500 16px Inter,sans-serif}textarea{min-height:84px;resize:vertical}
+select option{color:#000}
+:focus-visible{outline:2px solid var(--pulse);outline-offset:2px}
+.btn{display:block;width:100%;font:800 1rem Inter,sans-serif;padding:1rem;border-radius:12px;border:0;background:var(--signal);color:var(--void);cursor:pointer;margin-top:1.3rem}.btn[disabled]{opacity:.55}
+.ghost{background:none;border:1px solid rgba(245,245,240,.25);color:var(--ivory)}
+.msg{border-radius:12px;padding:.8rem 1rem;font-size:.9rem;margin-top:1rem;background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);color:#ffb3b3}
+.note{color:rgba(245,245,240,.6);font-size:.85rem;margin-top:.8rem}
+.tr{display:grid;grid-template-columns:72px 1fr;gap:1rem;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);border-radius:16px;padding:.9rem;margin-top:.8rem;cursor:pointer}
+.tr[aria-pressed=true]{border-color:var(--signal);box-shadow:0 0 0 1px var(--signal)}
+.tr .th{width:72px;height:104px;border-radius:10px;background:#1b1b22 center/cover}
+.tr b{display:block;font-size:1rem;line-height:1.3}.tr small{display:block;color:rgba(245,245,240,.6);margin-top:.2rem}
+.tr a{color:#9c9aff;font-weight:700;font-size:.82rem;text-decoration:none;display:inline-block;margin-top:.4rem}
+.tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.25rem .6rem;background:rgba(200,255,87,.15);color:var(--signal);margin-bottom:.4rem}
+.hook{font-size:clamp(1.4rem,4.6vw,2rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;margin-top:.4rem}
+.sc{border-top:1px solid rgba(245,245,240,.1);padding:1.1rem 0}.sc:first-of-type{border-top:0;padding-top:.4rem}
+.sc h3{font-size:1rem;display:flex;gap:.6rem;align-items:baseline}.sc h3 span{color:var(--signal);font-size:.8rem;font-weight:800;white-space:nowrap}
+.sc dl{display:grid;grid-template-columns:92px 1fr;gap:.35rem .8rem;margin-top:.6rem;font-size:.93rem}.sc dt{color:rgba(245,245,240,.5);font-weight:700;font-size:.78rem;padding-top:.15rem}
+ol{margin:.6rem 0 0 1.2rem;display:grid;gap:.4rem}
+.cap{white-space:pre-wrap;color:rgba(245,245,240,.85)}
+.row{display:flex;gap:.6rem}.row .btn{margin-top:1rem}
+@media print{.top,.demo,.steps,.row,.btn{display:none!important}body{background:#fff;color:#000}.card{border-color:#ccc;background:#fff}.sc dt,.sub{color:#555}em,.eye{color:#000}}
+
+.steps span{height:4px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.info{background:rgba(110,107,255,.14);border:1px solid rgba(110,107,255,.4);border-radius:12px;padding:.8rem 1rem;font-size:.86rem;color:#cfcdff;margin-top:1rem}
+.tr.t{grid-template-columns:1fr}.tr .tag{margin-bottom:.5rem}.hk b{font-size:1.15rem}
+.idea{font-size:1.05rem;color:rgba(245,245,240,.8);margin-top:.5rem}
+.bt{border-left:3px solid var(--signal);padding:.2rem 0 .2rem .9rem;margin:.7rem 0}.bt i{display:block;font-style:normal;font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(245,245,240,.5)}.bt span{font-size:1.08rem;font-weight:600}
+.sc dl{grid-template-columns:104px 1fr}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="robots" content="noindex">
+<script src="strumenti.js" data-tool="nettuno" data-api="https://reelagentmoduso.netlify.app" data-nome="Nettuno" data-accent="#C8FF57" data-unita="reel" data-azione="script"></script>
+</head><body>
+<header class="top"><a class="wm" href="/" style="text-decoration:none;color:inherit">MODUSO<i>.</i></a><span style="font-size:.8rem;color:rgba(245,245,240,.6);font-weight:600">Nettuno · Reel Script</span></header>
+<main>
+<div class="orb"></div><p class="eye">Nettuno · Reel Script</p>
+<h1>Dall'idea <em>al reel da girare.</em></h1>
+<div class="steps"><span id="s1" class="on"></span><span id="s2"></span><span id="s3"></span><span id="s4"></span></div>
+
+<section id="p1" class="card">
+  <div class="g2"><div><label for="nome">Nome dell'attività</label><input id="nome" maxlength="60"></div><div><label for="citta">Città</label><input id="citta" maxlength="40"></div></div>
+  <label for="sett">Cosa fai</label><input id="sett" maxlength="120" placeholder="Es. pizzeria napoletana con forno a legna">
+  <label for="div">Cosa ti rende diverso, in concreto</label><textarea id="div" maxlength="400" placeholder="Fatti, non aggettivi. Es. impasto 48 ore, il pizzaiolo è mio padre, 12 tavoli, forno costruito a mano nel 1998"></textarea>
+  <label for="cli">Chi è il tuo cliente</label><input id="cli" maxlength="120" placeholder="Es. famiglie del quartiere, turisti la sera">
+  <div class="g2"><div><label for="tono">Tono</label><select id="tono"><option>Diretto e ironico</option><option>Caldo e familiare</option><option>Elegante e asciutto</option><option>Tecnico e preciso</option></select></div>
+  <div><label for="voce">Chi parla</label><select id="voce"><option>Il titolare, in camera</option><option>Voce fuori campo</option><option>Nessun parlato, solo immagini e suoni</option></select></div></div>
+  <label for="tema">Il prodotto o servizio da mostrare</label><input id="tema" maxlength="140" placeholder="Es. la pizza fritta del giovedì">
+  <div class="g2"><div><label for="dur">Durata</label><select id="dur"><option>15 secondi</option><option selected>30 secondi</option><option>45 secondi</option><option>60 secondi</option></select></div><div></div></div>
+  <button class="btn" id="go1">Trova 3 idee video</button><div id="e1" class="msg hidden" role="alert"></div>
+</section>
+
+<section id="p2" class="hidden">
+  <h2 style="font-size:1.4rem;margin-top:.6rem">Tre idee, tre tipi di video</h2>
+  <p class="note">Tre tipologie diverse che funzionano per prodotti come il tuo, ognuna già adattata alla tua attività. Dove c'è, trovi il video TikTok da cui nasce.</p>
+  <div id="trends"></div><div id="n2" class="note"></div>
+  <div class="row"><button class="btn ghost" id="back1">Indietro</button><button class="btn" id="go2" disabled>Avanti</button></div>
+  <div id="e2" class="msg hidden" role="alert"></div>
+</section>
+
+<section id="p3" class="hidden">
+  <h2 style="font-size:1.4rem;margin-top:.6rem">Scegli l'apertura</h2>
+  <p class="note">I primi due secondi decidono se restano a guardare.</p>
+  <div id="hooks"></div>
+  <div class="row"><button class="btn ghost" id="rehook">Altre tre</button><button class="btn" id="go3" disabled>Scrivi il reel</button></div>
+  <div id="e3" class="msg hidden" role="alert"></div>
+</section>
+
+<section id="p4" class="hidden">
+  <div class="card"><span class="tag">Idea</span><p class="hook" id="hook"></p><p class="idea" id="idea"></p></div>
+  <div class="card"><span class="tag">Parlato, battuta per battuta</span><div id="batt"></div></div>
+  <div class="card"><span class="tag">Regia</span><div id="scene"></div></div>
+  <div class="card"><span class="tag">Montaggio</span><ol id="mont"></ol></div>
+  <div class="card"><span class="tag">Testo del post</span><p class="cap" id="cap"></p><p id="hash" class="note"></p></div>
+  <div id="miss" class="info hidden"></div>
+  <div class="row"><button class="btn ghost" id="again">Nuovo reel</button><button class="btn" id="redo">Riscrivilo</button></div>
+  <div id="e4" class="msg hidden" role="alert"></div>
+</section>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+const err=(id,t)=>{$(id).textContent=t||'';$(id).classList.toggle('hidden',!t)};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const ask=(nome,corpo)=>window.Moduso.post(nome,corpo);
+const busy=(b,t)=>{b.dataset.l=b.dataset.l||b.textContent;b.disabled=!!t;b.textContent=t||b.dataset.l};
+const step=n=>{['p1','p2','p3','p4'].forEach((p,i)=>$(p).classList.toggle('hidden',i!==n-1));[1,2,3,4].forEach(i=>$('s'+i).classList.toggle('on',i<=n));scrollTo({top:0})};
+let trend=[],spunto=null,hooks=[],hk=-1;
+const profilo=()=>({nome:v('nome'),citta:v('citta'),sett:v('sett'),div:v('div'),cli:v('cli'),tono:v('tono'),tema:v('tema'),voce:v('voce'),dur:v('dur')});
+const scelta=()=>spunto?{tipologia:spunto.tipologia,perche_funziona:spunto.perche_funziona,idea:spunto.idea}:null;
+$('go1').onclick=async()=>{err('e1');if(v('sett').length<3)return err('e1','Scrivi cosa fai.');if(v('tema').length<3)return err('e1','Scrivi il prodotto o servizio da mostrare.');if(v('div').length<10)return err('e1','Scrivi almeno un fatto concreto che ti rende diverso: è quello che evita uno script generico.');
+  spunto=null;busy($('go1'),'Cerco cosa funziona…');
+  try{const r=await ask('nettuno-idee',{profilo:profilo()});
+    trend=((r&&r.idee)||[]).filter(t=>t&&t.tipologia&&t.idea).slice(0,3).map(t=>({...t,url:/^https:\/\/(www\.)?tiktok\.com\/@[\w.-]+\/video\/\d+/.test(t.url||'')?t.url:''}));
+    if(trend.length<3)throw new Error('Non ho trovato tre idee diverse. Riprova.');
+    const box=$('trends');box.replaceChildren();$('go2').disabled=true;
+    trend.forEach((t,k)=>{const b=el('button','tr t');b.setAttribute('aria-pressed','false');b.dataset.k=k;const s=el('span');s.append(el('span','tag',t.tipologia),el('b','',t.idea),el('small','','Perché funziona: '+(t.perche_funziona||'')));if(t.url){const a=el('a','','Video di riferimento'+(t.autore?' · @'+String(t.autore).replace(/^@/,''):'')+' ↗');a.href=t.url;a.target='_blank';a.rel='noopener';s.append(a)}b.append(s);box.append(b)});
+    $('n2').textContent=trend.some(t=>!t.url)?'Dove non vedi il link, nei risultati non c\'era un video verificabile per quel tipo.':'';step(2)}
+  catch(e){err('e1',e.message)}busy($('go1'))};
+$('trends').onclick=e=>{if(e.target.closest('a'))return;const b=e.target.closest('.tr');if(!b)return;const k=+b.dataset.k;spunto=trend[k];[...$('trends').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===k));$('go2').disabled=false};
+$('back1').onclick=()=>step(1);$('go2').onclick=()=>{step(3);faiHook()};$('rehook').onclick=()=>faiHook();
+async function faiHook(){err('e3');hk=-1;$('go3').disabled=true;$('hooks').replaceChildren(el('p','note','Scrivo tre aperture…'));
+  try{const r=await ask('nettuno-hook',{profilo:profilo(),spunto:scelta()});
+    hooks=((r&&r.hooks)||[]).filter(h=>h&&h.testo).slice(0,3);if(!hooks.length)throw new Error('Non è riuscito. Riprova.');
+    const box=$('hooks');box.replaceChildren();hooks.forEach((h,k)=>{const b=el('button','tr t hk');b.setAttribute('aria-pressed','false');b.dataset.k=k;const s=el('span');s.append(el('b','','«'+h.testo+'»'),el('small','','Si vede: '+(h.si_vede||'')));b.append(s);box.append(b)})}
+  catch(e){$('hooks').replaceChildren();err('e3',e.message)}}
+$('hooks').onclick=e=>{const b=e.target.closest('.tr');if(!b)return;hk=+b.dataset.k;[...$('hooks').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===hk));$('go3').disabled=false};
+async function scrivi(btn,eid){err(eid);busy(btn,'Scrivo il reel…');const h=hooks[hk];
+  try{const s=(await ask('nettuno-script',{profilo:profilo(),spunto:scelta(),hook:{testo:h.testo,si_vede:h.si_vede}})).script;
+    $('hook').textContent='«'+h.testo+'»';$('idea').textContent=s.idea;
+    $('batt').replaceChildren(...((s.battute||[]).length?(s.battute).map(b=>{const d=el('div','bt');d.append(el('i','',b.chi||''),el('span','',b.testo||''));return d}):[el('p','note','Nessun parlato: lavorano immagini e suoni.')]));
+    const sc=$('scene');sc.replaceChildren();s.scene.forEach((c,k)=>{const d=el('div','sc'),hh=el('h3','','Scena '+(k+1));hh.append(el('span','',c.durata||''));const dl=el('dl');[['Inquadratura',c.inquadratura],['Telefono',c.movimento],['Cosa succede',c.azione],['Battuta',c.battuta],['Si sente',c.suono]].forEach(([a,b])=>{if(b)dl.append(el('dt','',a),el('dd','',b))});d.append(hh,dl);sc.append(d)});
+    $('mont').replaceChildren(...(s.montaggio||[]).slice(0,5).map(m=>el('li','',m)));$('cap').textContent=s.caption||'';$('hash').textContent=(s.hashtag||[]).join(' ');
+    const m=(s.da_completare||[]).filter(Boolean);$('miss').classList.toggle('hidden',!m.length);$('miss').textContent=m.length?'Da completare prima di girare: '+m.join(' · '):'';step(4)}
+  catch(e){err(eid,e.message)}busy(btn)}
+$('go3').onclick=()=>scrivi($('go3'),'e3');$('redo').onclick=()=>scrivi($('redo'),'e4');$('again').onclick=()=>step(1);
+</script></body></html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giove — Foto e video con l'AI · Sistema Moduso</title>
+<meta name="description" content="Cosa pubblicare, quando e dove — e come lanciare la tua prima campagna Meta che porta clienti veri. 9 moduli, 27 lezioni.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0A0A0A;--ivory:#F5F5F0;--ivory-dark:#ECECE5;--white:#FFFFFF;--muted:#6B6B66;--pulse:#6E6BFF;--pulse-soft:#9C9AFF;--signal:#C8FF57;--border:rgba(10,10,10,.10);--border-light:rgba(10,10,10,.07);--radius:14px;--px:clamp(1.25rem,5vw,4rem);--max-w:1080px;--accent:#6E6BFF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--void);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--pulse);color:#fff}
+a{color:inherit}button{font-family:'Inter',sans-serif}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pulse);outline-offset:3px}
+h1,h2,h3{letter-spacing:-0.02em;font-weight:800}
+h1 em,h2 em{font-style:italic;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:60px;background:rgba(11,11,20,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,245,240,.08);display:flex;align-items:center;justify-content:space-between;padding:0 var(--px);gap:12px}
+.nav .back{color:rgba(245,245,240,.7);text-decoration:none;font-size:0.82rem;font-weight:600;display:flex;align-items:center;gap:7px;transition:color .25s}
+.nav .back:hover{color:var(--ivory)}
+.nav .brand{color:var(--ivory);font-weight:900;font-size:1rem;text-decoration:none;letter-spacing:-0.02em}
+.nav .brand span{color:var(--pulse)}
+
+.phero{position:relative;background:radial-gradient(120% 100% at 72% 0%,#1A1A33 0%,#0B0B14 58%,#080810 100%);color:var(--ivory);padding:8rem var(--px) 5rem;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+.phero-inner{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+@media(max-width:880px){.phero-inner{grid-template-columns:1fr;gap:2.5rem;text-align:center}.pvisual{order:-1}}
+.kicker{display:inline-block;font-size:0.66rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);background:rgba(110,107,255,.1);border:1px solid rgba(110,107,255,.3);padding:6px 14px;border-radius:99px;margin-bottom:1.3rem}
+.phero h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.04;margin-bottom:0.6rem;color:var(--ivory)}
+.psub{font-size:1.15rem;font-style:italic;color:#9C9AFF;font-weight:600;margin-bottom:1.3rem}
+.phero .lead{font-size:1.05rem;color:rgba(245,245,240,.7);max-width:48ch;margin-bottom:2rem}
+@media(max-width:880px){.phero .lead{margin-inline:auto}}
+.phero-cta{display:flex;gap:0.8rem;flex-wrap:wrap;align-items:center}
+@media(max-width:880px){.phero-cta{justify-content:center}}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:0.95rem;padding:1.05rem 2rem;border-radius:12px;transition:transform .3s,opacity .3s,box-shadow .3s}
+.btn-accent{background:var(--accent);color:var(--void);box-shadow:0 8px 30px rgba(110,107,255,.3)}
+.btn-accent:hover{transform:translateY(-2px);opacity:.92}
+.phero-price{font-size:0.85rem;color:rgba(245,245,240,.6)}
+.phero-price b{display:block;font-size:1.7rem;font-weight:900;color:var(--ivory);letter-spacing:-0.02em;line-height:1}
+.phero-price s{color:rgba(245,245,240,.45);font-weight:500;font-size:1rem;margin-right:8px}
+
+.pvisual{display:flex;align-items:center;justify-content:center;position:relative;min-height:240px}
+.pplanet{border-radius:50%;position:relative}
+.pmoons{position:absolute;border:1px dashed rgba(245,245,240,.18);border-radius:50%}
+.pmoons::after{content:"";position:absolute;border-radius:50%;background:#C8FF57;top:-6px;left:50%;transform:translateX(-50%);box-shadow:0 0 10px #C8FF57}
+
+.sec{padding:4.5rem var(--px);border-bottom:1px solid var(--border-light)}
+.sec-w{max-width:var(--max-w);margin:0 auto}
+.sec.white{background:var(--white)}
+.eyebrow{font-size:0.66rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:0.9rem}
+.sec h2{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.1;margin-bottom:0.9rem}
+.sec-intro{color:var(--muted);font-size:0.95rem;max-width:600px;margin-bottom:2.4rem}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:760px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--ivory);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem}
+.sec.white .feat{background:var(--white)}
+.feat .fi{width:38px;height:38px;border-radius:10px;background:rgba(110,107,255,.1);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:1rem}
+.feat b{display:block;font-size:0.98rem;font-weight:700;margin-bottom:0.4rem}
+.feat p{font-size:0.85rem;color:var(--muted)}
+
+.steps2{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+@media(max-width:760px){.steps2{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps2{grid-template-columns:1fr}}
+.st2{display:flex;gap:13px;align-items:flex-start}
+.st2 .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--void);font-weight:800;font-size:0.9rem;display:flex;align-items:center;justify-content:center;flex:none}
+.st2 b{display:block;font-size:0.95rem;font-weight:800;margin-bottom:0.25rem}
+.st2 p{font-size:0.8rem;color:var(--muted)}
+
+.incl{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.7rem 1.4rem;max-width:760px}
+@media(max-width:600px){.incl{grid-template-columns:1fr}}
+.incl li{display:flex;gap:10px;align-items:flex-start;font-size:0.9rem;color:var(--void)}
+.incl .ico{color:var(--accent);margin-top:3px;flex:none}
+
+/* price block */
+.pricebox{background:radial-gradient(130% 120% at 75% 0%,#1A1A33,#0A0A0A);color:var(--ivory);border-radius:20px;padding:3rem clamp(1.5rem,4vw,3rem);max-width:760px;margin:0 auto;text-align:center;position:relative;overflow:hidden}
+.pricebox .stars{position:absolute;inset:0}
+.pricebox-in{position:relative;z-index:1}
+.pricebox h2{color:var(--ivory);font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:0.6rem}
+.pricebox p{color:rgba(245,245,240,.65);font-size:0.92rem;margin-bottom:1.6rem;max-width:46ch;margin-inline:auto}
+.pricebox .big{font-size:3.2rem;font-weight:900;letter-spacing:-0.03em;line-height:1}
+.pricebox .big s{font-size:1.3rem;color:rgba(245,245,240,.45);font-weight:500;margin-right:10px}
+.pricebox .big span{font-size:1rem;font-weight:500;color:rgba(245,245,240,.6)}
+.pricebox .note{font-size:0.78rem;color:var(--accent);font-weight:700;margin:0.6rem 0 1.6rem}
+.pricebox a.cta{display:inline-block;background:var(--accent);color:var(--void);text-decoration:none;font-weight:800;font-size:1rem;padding:1.1rem 2.6rem;border-radius:12px;transition:transform .3s,opacity .3s}
+.pricebox a.cta:hover{transform:translateY(-2px);opacity:.92}
+.pricebox .guar{display:flex;gap:8px;align-items:center;justify-content:center;font-size:0.74rem;color:rgba(245,245,240,.55);margin-top:1.2rem}
+.pricebox .guar .ico{color:var(--accent);width:15px;height:15px}
+
+.crosslinks{padding:4rem var(--px);background:var(--ivory-dark)}
+.cross-w{max-width:var(--max-w);margin:0 auto}
+.cross-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+@media(max-width:760px){.cross-grid{grid-template-columns:1fr}}
+.cross{display:block;text-decoration:none;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;transition:transform .3s,box-shadow .3s}
+.cross:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,10,10,.08)}
+.cross .cdot{width:30px;height:30px;border-radius:50%;margin-bottom:0.8rem}
+.cross b{display:block;font-size:0.95rem;font-weight:800;margin-bottom:0.2rem}
+.cross span{font-size:0.8rem;color:var(--muted)}
+.cross .arr{color:var(--accent);font-weight:800;font-size:0.82rem;margin-top:0.6rem;display:inline-block}
+
+.footer{padding:2.5rem var(--px);background:var(--void)}
+.footer-in{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+.footer .brand{color:var(--ivory);font-weight:900;font-size:1rem;text-decoration:none}
+.footer .brand span{color:var(--pulse)}
+.footer-in>span{font-size:0.74rem;color:rgba(245,245,240,.4)}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,16px);background:var(--accent);color:var(--void);padding:0.8rem 1.7rem;border-radius:99px;font-size:0.82rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;z-index:99}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+html,body{overflow-x:clip;max-width:100%}
+.phero h1{font-size:clamp(2.8rem,9vw,5.4rem);letter-spacing:-.035em;line-height:1}
+.sec h2{font-size:clamp(1.9rem,4.6vw,3.2rem);letter-spacing:-.03em;line-height:1.05}
+.cross{display:flex;flex-direction:column;gap:.3rem}.cross .arr{margin-top:.5rem}
+.pgal{display:flex;gap:1rem;overflow-x:auto;padding:1.6rem 0 .6rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.pgal img{height:min(400px,56vh);aspect-ratio:9/16;border-radius:18px;flex:none;scroll-snap-align:start;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.pgal::-webkit-scrollbar{display:none}
+.ples{display:grid;grid-template-columns:1fr 300px;gap:2.6rem;align-items:center}
+.ples video{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;display:block;box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.pfree{display:inline-block;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;margin-bottom:1rem}
+.pnote{background:#0A0A0A;color:#F5F5F0;border-radius:16px;padding:1.3rem 1.5rem;margin-top:1.6rem;line-height:1.6}.pnote b{color:#C8FF57}
+.pfaq details{border-top:1px solid rgba(10,10,10,.12);padding:1.1rem 0}.pfaq details:last-child{border-bottom:1px solid rgba(10,10,10,.12)}
+.pfaq summary{font-weight:700;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.pfaq summary::after{content:"+";color:#6E6BFF;font-weight:800}.pfaq details[open] summary::after{content:"–"}
+.pfaq p{margin-top:.7rem;color:#55554f;line-height:1.6}
+.plink{display:inline-block;margin-top:1.2rem;color:#6E6BFF;font-weight:700;text-decoration:none}
+.pstick{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,10,10,.93);backdrop-filter:blur(12px);border-top:1px solid rgba(245,245,240,.12);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:.8rem;color:#F5F5F0;font-size:.85rem;font-weight:700}
+.pstick a{background:#C8FF57;color:#0A0A0A;font-weight:800;text-decoration:none;padding:.75rem 1.1rem;border-radius:12px;white-space:nowrap}
+@media(max-width:880px){.ples{grid-template-columns:1fr;gap:1.6rem}.ples video{max-width:290px;margin:0 auto}.pstick{display:flex}body{padding-bottom:70px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5C7.5 19.5 4.5 16 4.5 11.5V6z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><path d="M14 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<nav class="nav">
+  <a class='back' href='/'><svg class="ico" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg> Il Sistema</a>
+  <div style="display:flex;align-items:center;gap:1.4rem">
+    <a class='back' href='/area-corsi' style='gap:0'>Area corsi</a>
+    <a class='brand' href='/'>MODUSO<span>.</span></a>
+  </div>
+</nav>
+
+<header class="phero" id="top">
+  <div class="stars"></div>
+  <div class="phero-inner">
+    <div>
+      <span class="kicker">★ Pianeta 4 · Il pianeta che moltiplica</span>
+      <h1>GIOVE</h1>
+      <p class="psub">Foto e video con l'AI: moltiplica i contenuti.</p>
+      <p class="lead">Hai un prodotto vero e poco tempo. Impari a creare foto, video e voce con l'intelligenza artificiale partendo da quello che hai già, e a capire cosa dichiarare e cosa non fare.</p>
+      <div class="phero-cta">
+        <a href="#" onclick="var t=document.getElementById('toast');if(t){t.textContent='Acquisti in apertura a breve. Lascia la tua email in home e ti avvisiamo.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}return false" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">Acquista — €69</a>
+        <div class="phero-price"><b>€69</b> · accesso a vita</div>
+      </div>
+    </div>
+    <div class="pvisual"><div style="position:relative;width:230px;height:230px">
+      <div style="position:absolute;inset:0;border:1px dashed rgba(245,245,240,.18);border-radius:50%"></div>
+      <div style="position:absolute;inset:20%;border:1px dashed rgba(245,245,240,.13);border-radius:50%"></div>
+      <div class="pplanet" style="position:absolute;width:96px;height:96px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 36% 30%,#F0D0A0,#B8742E);box-shadow:0 0 50px rgba(110,107,255,.35)"></div>
+      <div style="position:absolute;width:12px;height:12px;top:6%;left:50%;transform:translateX(-50%);border-radius:50%;background:#C8FF57;box-shadow:0 0 10px #C8FF57"></div>
+    </div></div>
+  </div>
+</header>
+<section class="sec white" id="video"><div class="sec-w" style="text-align:center"><span class="eyebrow rv">La presentazione</span><h2 class="rv">Guarda Giove <em>in meno di un minuto.</em></h2><div style="width:min(300px,78vw);aspect-ratio:9/16;margin:2rem auto 0;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35)"><video controls playsinline preload="none" poster="media/trailer-giove.jpg" src="media/trailer-giove.mp4" style="width:100%;height:100%;display:block;object-fit:cover"></video></div></div></section>
+
+
+
+<section class="sec white">
+  <div class="sec-w">
+    <span class="eyebrow rv">Perché Giove</span>
+    <h2 class="rv">Il pianeta, <em>in tre punti.</em></h2>
+    <p class="sec-intro rv">Il pianeta più grande: moltiplicare i contenuti senza perdere il prodotto vero.</p>
+    <div class="feat-grid"><div class="feat rv"><div class="fi"><svg class="ico"><use href="#i-check"/></svg></div><b>Il prodotto resta vero</b><p>Si parte dalle foto reali: l'AI cambia la scena, non l'oggetto che vendi.</p></div><div class="feat rv"><div class="fi"><svg class="ico"><use href="#i-check"/></svg></div><b>Prompt che funzionano</b><p>Blocchi, misure e controlli: il metodo per ottenere quello che hai in testa.</p></div><div class="feat rv"><div class="fi"><svg class="ico"><use href="#i-check"/></svg></div><b>Le regole, chiare</b><p>Cosa va dichiarato, cosa non si fa con volti e marchi altrui: un modulo intero.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="lezione"><div class="sec-w ples">
+  <div><span class="pfree rv">Lezione gratis · senza iscrizione</span><h2 class="rv">Guarda il primo modulo, <em>intero.</em></h2><p class="rv" style="margin-top:1rem;color:#55554f;line-height:1.6">Questo è il video del Modulo 1, così com'è dentro il corso. Gli altri sono fatti allo stesso modo.</p></div>
+  <div class="rv"><video controls playsinline preload="none" poster="media/lezione-giove-1.jpg" src="media/lezione-giove-1.mp4"></video></div>
+</div></section>
+<section class="sec">
+  <div class="sec-w">
+    <span class="eyebrow rv">Il programma</span>
+    <h2 class="rv">8 moduli · 26 lezioni pratiche</h2>
+    <ul class="incl rv" style="margin-top:1.6rem"><li><svg class="ico"><use href="#i-check"/></svg><span>Cosa fa davvero l'AI: <em>cosa sa fare e cosa no.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Il prompt: <em>parlare con la macchina.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Foto AI del tuo prodotto: <em>stesso oggetto, nuova scena.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Grafiche e immagini per i social: <em>senza sembrare finte.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Video con l'AI: <em>dal fotogramma alla clip, e la voce.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Coerenza: <em>stesso prodotto, stesse clip.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Le regole: <em>cosa dichiarare, cosa non fare.</em></span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Esercitazione: <em>il tuo primo reel misto.</em></span></li></ul><p class="rv" style="margin-top:2rem;font-weight:700">I video del corso, uno per modulo:</p><div class="pgal"><img loading="lazy" src="media/c-giove-m1.jpg" alt="Copertina del video del modulo 1"><img loading="lazy" src="media/c-giove-m2.jpg" alt="Copertina del video del modulo 2"><img loading="lazy" src="media/c-giove-m3.jpg" alt="Copertina del video del modulo 3"><img loading="lazy" src="media/c-giove-m4.jpg" alt="Copertina del video del modulo 4"><img loading="lazy" src="media/c-giove-m5.jpg" alt="Copertina del video del modulo 5"><img loading="lazy" src="media/c-giove-m6.jpg" alt="Copertina del video del modulo 6"><img loading="lazy" src="media/c-giove-m7.jpg" alt="Copertina del video del modulo 7"><img loading="lazy" src="media/c-giove-m8.jpg" alt="Copertina del video del modulo 8"></div>
+  </div>
+</section>
+
+<section class="sec white">
+  <div class="sec-w">
+    <span class="eyebrow rv">Cosa include</span>
+    <h2 class="rv">Tutto quello che ricevi</h2>
+    <ul class="incl rv" style="margin-top:1.6rem"><li><svg class="ico"><use href="#i-check"/></svg><span>8 moduli · 26 lezioni pratiche con figure</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Un video per ogni modulo</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Quiz ed esercitazione: il tuo primo reel misto</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Accesso senza scadenza, senza abbonamento</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Aggiornamenti inclusi</span></li></ul><div class="pnote rv"><b>Cosa non è.</b> Non ti trasforma in un'agenzia e non la sostituisce: per una campagna importante un professionista resta la scelta giusta. Serve per i contenuti di tutti i giorni.</div>
+  </div>
+</section>
+
+<section class="sec" id="acquista">
+  <div class="sec-w">
+    <div class="pricebox">
+      <div class="stars"></div>
+      <div class="pricebox-in">
+        <h2>Accedi a Giove</h2>
+        <p>Accesso immediato al corso. Vai al tuo ritmo, l'accesso è per sempre.</p>
+        <div class="big">€69</div>
+        <div class="note">Accesso a vita</div>
+        <div style="max-width:320px;margin:0 auto"><a href="#" onclick="var t=document.getElementById('toast');if(t){t.textContent='Acquisti in apertura a breve. Lascia la tua email in home e ti avvisiamo.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}return false" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">Acquista — €69</a></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="sec white pfaq"><div class="sec-w">
+  <span class="eyebrow rv">Domande</span><h2 class="rv">Prima di <em>scegliere.</em></h2>
+  <div style="margin-top:1.6rem">
+  <details><summary>Parto da zero, va bene?</summary><p>Sì. Ogni corso parte dalle basi e i termini tecnici sono spiegati la prima volta che compaiono.</p></details>
+  <details><summary>Mi serve attrezzatura?</summary><p>No. Basta il telefono che hai già. Dove un accessorio aiuta, lo diciamo, ma non è richiesto.</p></details>
+  <details><summary>Come entro nel corso dopo l'acquisto?</summary><p>Accedi all'area corsi dal sito, anche dal telefono, e riprendi da dove eri rimasto.</p></details>
+  
+  </div>
+</div></section>
+<section class="crosslinks">
+  <div class="cross-w">
+    <span class="eyebrow rv">Gli altri pianeti</span>
+    <h2 class="rv" style="font-size:clamp(1.4rem,2.6vw,2rem)">Continua il Sistema</h2>
+    <div class="cross-grid"><a class='cross rv' href='/prodotto-mercurio'><div class="cdot" style="background:radial-gradient(circle at 35% 30%,#B8B0A8,#6E6358)"></div><b>Mercurio · €69</b><span>Riprese pro col tuo smartphone</span><div class="arr">Scopri →</div></a><a class='cross rv' href='/prodotto-venere'><div class="cdot" style="background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441)"></div><b>Venere · €69</b><span>Il montaggio che rende tutto bello</span><div class="arr">Scopri →</div></a><a class='cross rv' href='/prodotto-marte'><div class="cdot" style="background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F)"></div><b>Marte · €69</b><span>Social &amp; Ads: conquista i clienti</span><div class="arr">Scopri →</div></a><a class='cross rv' href='/prodotto-allineamento'><div class="cdot" style="background:radial-gradient(circle at 35% 30%,#2A2A4A,#0A0A0A)"></div><b>Allineamento · €199</b><span>I 4 corsi, dalla ripresa alla campagna</span><div class="arr">Scopri →</div></a></div>
+  </div>
+</section>
+
+<div class="pstick"><span>Giove · accesso a vita</span><a href="#acquista">Acquista — €69</a></div>
+<footer class="footer">
+  <div class="footer-in">
+    <a class='brand' href='/'>MODUSO<span>.</span></a>
+    <a href='/area-corsi' style='color:rgba(245,245,240,.7);text-decoration:none;font-size:0.78rem;font-weight:600'>Area corsi</a>
+    <span>© 2026 Sistema Moduso</span>
+  </div>
+<div class="plegal" style="text-align:center;font-size:.72rem;color:rgba(245,245,240,.45);padding:0 1rem 1.6rem;line-height:1.7;background:#0A0A0A">Moduso è un progetto di Giuseppe Ciavarella · Via Santa Chiara 17, 70018 Rutigliano (BA) · P.IVA 08345720724<br><a style="color:rgba(245,245,240,.7)" href="/privacy">Privacy</a> · <a style="color:rgba(245,245,240,.7)" href="/cookie">Cookie</a> · <a style="color:rgba(245,245,240,.7)" href="/condizioni">Condizioni di vendita</a> · <a style="color:rgba(245,245,240,.7)" href="/contatti">Contatti</a></div></footer>
+<div id="toast" role="status"></div>
+<script>
+function mk(id,n){var c=document.getElementById(id);if(!c)return;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='star';var z=Math.random()*2+1;s.style.width=z+'px';s.style.height=z+'px';s.style.top=Math.random()*100+'%';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';c.appendChild(s);}}
+document.querySelectorAll('.stars').forEach(function(el,i){if(!el.id)el.id='st'+i;mk(el.id,el.closest('.pricebox')?30:55);});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

@@ -1,92 +1,703 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moduso — Sito prodotti</title>
-  <style>
-    :root{--bg:#0b0d10;--card:#10141a;--muted:#aeb6c2;--text:#e9eef7;--accent:#7c3aed;--accent2:#22c55e}
-    *{box-sizing:border-box} body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 800px at 10% 0%,rgba(124,58,237,.28),rgba(34,197,94,.14),transparent 55%),var(--bg);color:var(--text)}
-    a{color:var(--text);text-decoration:none} a:hover{text-decoration:underline}
-    header{position:sticky;top:0;background:rgba(11,13,16,.72);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
-    .nav{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
-    .brand{font-weight:800;letter-spacing:.02em} .brand span{opacity:.9;font-weight:600}
-    .menu{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
-    .pill{border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 12px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))}
-    .pill:hover{border-color:rgba(255,255,255,.2)}
-    main{max-width:1100px;margin:0 auto;padding:28px 18px 56px}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-    .hero h1{margin:10px 0 12px;font-size:clamp(30px,4vw,48px);line-height:1.05}
-    .hero p{margin:0;opacity:.9;max-width:60ch;font-size:16px}
-    .cards{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-    .card{border-radius:16px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));padding:16px}
-    .card h3{margin:8px 0 10px;font-size:18px}
-    .card p{margin:0 0 12px;opacity:.85;line-height:1.5;font-size:14px}
-    footer{border-top:1px solid rgba(255,255,255,.08);background:#0a0c10;color:rgba(233,238,247,.76)}
-    .foot{max-width:1100px;margin:0 auto;padding:18px 18px 28px;font-size:13px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moduso — Corsi pratici per creare video, foto e contenuti da solo</title>
+<meta name="description" content="Quattro corsi pratici per chi ha qualcosa da mostrare: riprese con lo smartphone, montaggio, social e ads, foto e video con l'AI. Lezioni scritte e un video per ogni modulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0A0A0A;--space:#0B0B14;--ivory:#F5F5F0;--ivory-dark:#ECECE5;--white:#FFFFFF;
+  --muted:#6B6B66;--pulse:#6E6BFF;--pulse-soft:#9C9AFF;--signal:#C8FF57;
+  --border:rgba(10,10,10,.10);--border-light:rgba(10,10,10,.07);
+  --radius:14px;--px:clamp(1.25rem,5vw,4rem);--max-w:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--void);font-family:'Inter',sans-serif;font-size:16px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--pulse);color:#fff}
+a{color:inherit}button{font-family:'Inter',sans-serif}
+a:focus-visible,button:focus-visible{outline:2px solid var(--pulse);outline-offset:3px}
+h1,h2,h3{letter-spacing:-0.02em;font-weight:800}
+h1 em,h2 em{font-style:italic;color:var(--pulse)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;height:64px;background:rgba(11,11,20,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(245,245,240,.08);display:flex;align-items:center;justify-content:space-between;padding:0 var(--px);gap:16px}
+.brand{font-weight:900;font-size:1.1rem;letter-spacing:-0.02em;text-decoration:none;color:var(--ivory)}
+.brand span{color:var(--pulse)}
+.nav-links{display:flex;align-items:center;gap:1.6rem}
+.nav-links a{color:rgba(245,245,240,.7);text-decoration:none;font-size:0.82rem;font-weight:600;transition:color .25s;position:relative}
+.nav-links a:hover{color:var(--ivory)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--signal);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+@media(max-width:880px){.nav-links{gap:0.9rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:0.72rem;white-space:nowrap}}
+.nav-right{display:flex;align-items:center;gap:1.3rem}
+@media(max-width:620px){.nav{padding:0 0.9rem;gap:6px}.nav-right{gap:0.6rem}.nav-links{gap:0.75rem}.nav-links a{font-size:0.66rem}.nav-cta{padding:0.5rem 0.8rem;font-size:0.66rem;white-space:nowrap}}
+
+.nav-cta{background:var(--signal);color:var(--void);text-decoration:none;font-size:0.8rem;font-weight:800;padding:0.65rem 1.3rem;border-radius:99px;transition:transform .3s,opacity .3s;white-space:nowrap}
+.nav-cta:hover{transform:translateY(-1px);opacity:.92}
+
+.hero{position:relative;background:radial-gradient(120% 100% at 70% 0%,#161630 0%,#0B0B14 55%,#080810 100%);color:var(--ivory);padding:9rem var(--px) 6rem;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:.9}}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.glow-a{width:480px;height:480px;background:rgba(110,107,255,.28);top:-140px;right:-80px}
+.glow-b{width:360px;height:360px;background:rgba(200,255,87,.10);bottom:-120px;left:-100px}
+.hero-inner{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+@media(max-width:980px){.hero-inner{grid-template-columns:1fr;gap:3.5rem;text-align:center}}
+.badge-live{display:inline-flex;align-items:center;gap:7px;font-size:0.66rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--signal);background:rgba(200,255,87,.1);border:1px solid rgba(200,255,87,.3);padding:6px 14px;border-radius:99px;margin-bottom:1.4rem}
+.badge-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 8px var(--signal)}
+.hero h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;margin-bottom:1.3rem;color:var(--ivory);max-width:15ch}
+@media(max-width:980px){.hero h1{margin-inline:auto}}
+.hero h1 em{color:var(--pulse-soft)}
+.hero .lead{font-size:1.08rem;color:rgba(245,245,240,.7);max-width:48ch;margin-bottom:2.2rem}
+@media(max-width:980px){.hero .lead{margin-inline:auto}}
+.hero-actions{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
+@media(max-width:980px){.hero-actions{justify-content:center}}
+.btn{display:inline-block;text-decoration:none;font-weight:800;font-size:0.95rem;padding:1.05rem 2rem;border-radius:12px;transition:transform .3s,opacity .3s,box-shadow .3s}
+.btn-signal{background:var(--signal);color:var(--void);box-shadow:0 8px 30px rgba(200,255,87,.25)}
+.btn-signal:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(200,255,87,.4)}
+.btn-ghost-light{background:rgba(245,245,240,.06);color:var(--ivory);border:1px solid rgba(245,245,240,.18)}
+.btn-ghost-light:hover{background:rgba(245,245,240,.12)}
+.hero-trust{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:0.78rem;font-weight:600;color:rgba(245,245,240,.6)}
+@media(max-width:980px){.hero-trust{justify-content:center}}
+.hero-trust div{display:flex;align-items:center;gap:7px}
+.hero-trust .ico{color:var(--signal);width:15px;height:15px}
+
+.system{position:relative;width:min(500px,92vw);aspect-ratio:1;margin:0 auto}
+.sun{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2A2A4A,#0A0A0A);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 1px rgba(110,107,255,.3),0 0 50px rgba(110,107,255,.5),inset 0 0 30px rgba(110,107,255,.2);z-index:3}
+.sun b{color:var(--ivory);font-size:0.85rem;font-weight:900;letter-spacing:-0.02em}
+.sun b span{color:var(--pulse)}
+.sun small{color:rgba(245,245,240,.4);font-size:0.5rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase}
+.orbit{position:absolute;border:1px solid rgba(245,245,240,.1);border-radius:50%;animation:spin linear infinite}
+.o1{inset:38%;animation-duration:16s;z-index:7}.o2{inset:29%;animation-duration:24s;z-index:6}.oT{inset:20%;animation-duration:32s;z-index:5}.o3{inset:11%;animation-duration:44s;z-index:4}.oJ{inset:1%;animation-duration:60s;z-index:3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.planet{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);animation:spin linear infinite reverse}
+.o1 .planet{animation-duration:16s}.o2 .planet{animation-duration:24s}.oT .planet{animation-duration:32s}.o3 .planet{animation-duration:44s}.oJ .planet{animation-duration:60s}
+.pl{border-radius:50%;position:relative;display:block}
+.pl-moon{position:absolute;border-radius:50%;animation:moonspin linear infinite}
+@keyframes moonspin{to{transform:rotate(-360deg)}}
+.pl-moon::after{content:"";position:absolute;border-radius:50%}
+.plm{width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#B8B0A8,#6E6358)}
+.plm .pl-moon{inset:-9px;animation-duration:6s}
+.plm .pl-moon::after{width:6px;height:6px;background:#ECECE5;top:0;left:50%;margin-left:-3px}
+.plv{width:30px;height:30px;background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441);box-shadow:0 0 18px rgba(217,164,65,.5)}
+.plv .pl-moon{inset:-11px;animation-duration:8s}
+.plv .pl-moon::after{width:7px;height:7px;background:#F5E3B0;top:0;left:50%;margin-left:-3.5px;box-shadow:0 0 8px rgba(245,217,139,.8)}
+.plj{width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#E8C89A,#C99A5B 50%,#9E6E3A);box-shadow:0 0 22px rgba(201,154,91,.5);overflow:hidden}
+.plj::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(175deg,transparent 0 4px,rgba(120,80,40,.25) 4px 7px,transparent 7px 11px,rgba(255,240,210,.2) 11px 14px)}
+.plj .pl-moon{inset:-13px;animation-duration:11s}
+.plj .pl-moon::after{width:6px;height:6px;background:#ECECE5;top:0;left:50%;margin-left:-3px}
+.plt{width:32px;height:32px;background:radial-gradient(circle at 35% 30%,#7FD4E8,#2E6FA8 50%,#1A4E7A);box-shadow:0 0 18px rgba(90,170,220,.5)}
+.plt::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 60% 65%,rgba(120,200,110,.7) 0 22%,transparent 24%),radial-gradient(circle at 30% 40%,rgba(120,200,110,.55) 0 16%,transparent 18%)}
+.plt .pl-moon{inset:-11px;animation-duration:9s}
+.plt .pl-moon::after{width:7px;height:7px;background:#ECECE5;top:0;left:50%;margin-left:-3.5px}
+.plr{width:34px;height:34px;background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F);box-shadow:0 0 16px rgba(176,58,31,.45)}
+.plr .pl-moon{inset:-12px;animation-duration:10s}
+.plr .pl-moon::after{width:6px;height:6px;background:#D8B0A0;top:0;left:50%;margin-left:-3px;box-shadow:0 0 6px rgba(216,176,160,.7)}
+.sys-wrap{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+
+
+
+
+
+
+
+
+
+
+.wave{display:block;width:100%;height:60px;margin-top:-1px}
+
+.pain{padding:4.5rem var(--px);background:var(--white);border-bottom:1px solid var(--border-light)}
+.pain-inner{max-width:var(--max-w);margin:0 auto;text-align:center}
+.pain h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:2.2rem}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.4rem;text-align:left}
+@media(max-width:880px){.pain-grid{grid-template-columns:1fr}}
+.pain-card{background:var(--ivory);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem}
+.pain-card .emoji{font-size:1.6rem;display:block;margin-bottom:0.7rem}
+.pain-card b{display:block;font-size:0.95rem;font-weight:700;margin-bottom:0.4rem}
+.pain-card p{font-size:0.85rem;color:var(--muted)}
+.pain-turn{font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:800;letter-spacing:-0.02em;line-height:1.3}
+.pain-turn em{font-style:italic;color:var(--pulse)}
+
+.eyebrow{font-size:0.66rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--pulse);display:block;margin-bottom:1rem}
+.sec-head{max-width:640px;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.08;margin-bottom:0.9rem}
+.sec-head p{color:var(--muted);font-size:0.95rem}
+
+.planets{padding:5rem var(--px);border-bottom:1px solid var(--border-light);background:var(--ivory)}
+.planets-inner{max-width:var(--max-w);margin:0 auto}
+.planet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+@media(max-width:880px){.planet-grid{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+.planet-card{background:var(--white);border:1px solid var(--border);border-radius:18px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.planet-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px rgba(10,10,10,.1)}
+.planet-visual{height:150px;background:radial-gradient(130% 120% at 70% 10%,#1A1A33,#0B0B14);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.planet-visual .vstar{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5}
+.pv-orb{position:relative;border-radius:50%}
+.pv-moon{position:absolute;border-radius:50%}
+.pvm{width:62px;height:62px;background:radial-gradient(circle at 35% 30%,#C4BCB2,#6E6358)}
+.pvm .pv-moon{width:11px;height:11px;background:#D8D2CA;top:6px;right:-4px}
+.pvv{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441);box-shadow:0 0 30px rgba(217,164,65,.6)}
+.pvv .pv-moon{width:12px;height:12px;background:#F5E3B0;top:2px;right:-6px;box-shadow:0 0 10px rgba(245,217,139,.9)}
+.pvg{width:96px;height:96px;background:radial-gradient(circle at 35% 30%,#F0D0A0,#B8742E);box-shadow:0 0 30px rgba(184,116,46,.5)}.pvr{width:78px;height:78px;background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F);box-shadow:0 0 28px rgba(176,58,31,.5)}
+.pvr .pv-moon{width:11px;height:11px;background:#D8B0A0;top:4px;right:-6px;box-shadow:0 0 8px rgba(216,176,160,.8)}
+.pv-ring{position:absolute;width:130px;height:130px;border:1px dashed rgba(245,245,240,.18);border-radius:50%}
+.planet-body{padding:1.6rem 1.5rem 0;display:flex;flex-direction:column;flex:1}
+.p-num{font-size:0.6rem;font-weight:800;letter-spacing:0.14em;color:var(--muted);text-transform:uppercase;margin-bottom:0.7rem}
+.planet-card h3{font-size:1.2rem;font-weight:800;margin-bottom:0.15rem}
+.planet-card .p-sub{font-size:0.85rem;font-style:italic;color:var(--pulse);font-weight:600;margin-bottom:0.8rem}
+.planet-body>p{font-size:0.85rem;color:var(--muted);flex:1}
+.p-out{margin:1rem 0;padding:0.75rem 1rem;background:var(--ivory);border-radius:10px;font-size:0.8rem;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.p-out .ico{color:var(--pulse);margin-top:2px;width:15px;height:15px}
+.p-sat{background:var(--void);border-radius:12px;padding:0.9rem 1rem;margin-bottom:1rem}
+.p-sat-top{display:flex;align-items:center;gap:9px;margin-bottom:0.5rem}
+.p-sat .sat-icon{width:22px;height:22px;border-radius:50%;flex:none;position:relative}
+.p-sat .sat-icon::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--signal);top:-2px;right:-3px;box-shadow:0 0 6px rgba(200,255,87,.8)}
+.si1{background:rgba(184,176,168,.3);border:1.5px solid #B8B0A8}
+.si2{background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441)}
+.si3{background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F)}
+.p-sat .sat-advice{font-size:0.56rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--signal)}
+.p-sat .sat-name{font-size:0.74rem;font-weight:800;color:var(--ivory)}
+.p-sat .sat-name small{font-weight:500;color:rgba(245,245,240,.5);font-size:0.66rem}
+.p-sat>p{font-size:0.7rem;color:rgba(245,245,240,.6);line-height:1.5;margin:0}
+.p-sat .sat-price-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid rgba(245,245,240,.1)}
+.p-sat .sat-price-row b{font-size:0.92rem;font-weight:800;color:var(--ivory)}
+.p-sat .sat-price-row span{font-size:0.6rem;color:rgba(245,245,240,.5);font-weight:600}
+.p-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1rem}
+.p-meta .price{font-weight:800;font-size:1.5rem;letter-spacing:-0.02em}
+.p-meta small{font-size:0.72rem;color:var(--muted);font-weight:600}
+.planet-card a.buy{display:block;text-align:center;text-decoration:none;border:1px solid var(--void);color:var(--void);font-weight:700;font-size:0.85rem;padding:0.8rem;border-radius:11px;transition:all .3s;margin:0 1.5rem 1.6rem}
+.planet-card a.buy:hover{background:var(--void);color:var(--ivory)}
+
+.align{padding:5rem var(--px);background:var(--ivory-dark);border-bottom:1px solid var(--border-light)}
+.align-card{max-width:var(--max-w);margin:0 auto;background:radial-gradient(130% 120% at 75% 0%,#1A1A33,#0A0A0A);color:var(--ivory);border-radius:22px;padding:3rem clamp(1.5rem,4vw,3.5rem);display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:center;position:relative;overflow:hidden}
+@media(max-width:880px){.align-card{grid-template-columns:1fr;gap:2rem}}
+.align-orbit{position:absolute;right:-150px;top:50%;transform:translateY(-50%);opacity:.5;pointer-events:none}
+.align-info{position:relative;z-index:1}
+.align-info h2{font-size:clamp(2rem,4vw,3rem);color:var(--ivory);letter-spacing:-0.03em;margin:0.9rem 0 0.5rem}
+.align-sub{font-size:1.05rem;font-style:italic;color:var(--pulse-soft);font-weight:600;margin-bottom:1rem}
+.align-desc{color:rgba(245,245,240,.65);font-size:0.92rem;margin-bottom:1.4rem;max-width:52ch}
+.align-feats{list-style:none;display:grid;gap:0.55rem}
+.align-feats li{display:flex;gap:9px;align-items:flex-start;font-size:0.88rem;color:rgba(245,245,240,.85)}
+.align-feats .ico{color:var(--signal);width:16px;height:16px;margin-top:3px;flex:none}
+.align-buy{position:relative;z-index:1;background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);border-radius:16px;padding:2rem 1.6rem;text-align:center}
+.align-anchor{font-size:0.82rem;color:rgba(245,245,240,.5);margin-bottom:0.3rem}
+.align-anchor s{color:rgba(245,245,240,.5)}
+.align-price{font-size:3.4rem;font-weight:900;letter-spacing:-0.03em;line-height:1}
+.align-save{font-size:0.78rem;color:var(--signal);font-weight:700;margin:0.5rem 0 1.4rem}
+.align-buy a.buy{display:block;background:var(--signal);color:var(--void);font-weight:800;font-size:0.95rem;padding:1.05rem;border-radius:12px;text-decoration:none;transition:transform .3s,opacity .3s}
+.align-buy a.buy:hover{transform:translateY(-2px);opacity:.9}
+.align-guarantee{display:flex;gap:8px;align-items:flex-start;justify-content:center;font-size:0.72rem;color:rgba(245,245,240,.55);margin-top:1rem;text-align:left}
+.align-guarantee .ico{color:var(--signal);width:15px;height:15px;margin-top:2px;flex:none}
+
+.sats{padding:5rem var(--px);background:var(--white);border-bottom:1px solid var(--border-light)}
+.sats-inner{max-width:var(--max-w);margin:0 auto}
+.sat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:880px){.sat-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.sat-grid{grid-template-columns:1fr}}
+.sat-mini{background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:0;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.sat-mini:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(10,10,10,.09)}
+.sat-visual{height:96px;background:radial-gradient(120% 130% at 70% 15%,#1A1A33,#0B0B14);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.sat-orb-big{border-radius:50%;position:relative}
+.sob1{width:38px;height:38px;background:radial-gradient(circle at 35% 30%,#C4BCB2,#6E6358)}
+.sob2{width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441);box-shadow:0 0 18px rgba(217,164,65,.5)}
+.sob3{width:48px;height:48px;background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F);box-shadow:0 0 18px rgba(176,58,31,.45)}
+.sob4{width:52px;height:52px;background:radial-gradient(circle at 35% 30%,#C9C7FF,#6E6BFF);box-shadow:0 0 24px rgba(110,107,255,.8)}
+.sat-orb-big::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--signal);top:-3px;right:-4px;box-shadow:0 0 8px rgba(200,255,87,.9)}
+.sat-ringb{position:absolute;width:80px;height:80px;border:1px dashed rgba(245,245,240,.2);border-radius:50%}
+.sat-body{padding:1.2rem 1.2rem 1.4rem;display:flex;flex-direction:column;flex:1}
+.sat-body h3{font-size:1rem;font-weight:800;line-height:1;margin-bottom:0.2rem}
+.sat-sub{font-size:0.64rem;color:var(--muted);font-weight:600;letter-spacing:0.04em;margin-bottom:0.7rem}
+.sat-body p{font-size:0.78rem;color:var(--muted);flex:1;margin-bottom:1rem}
+.sat-foot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.9rem}
+.sat-price{font-weight:800;font-size:1.2rem;letter-spacing:-0.02em}
+.sat-price small{font-size:0.72rem;font-weight:500;color:var(--muted)}
+.sat-foot>small{font-size:0.64rem;color:var(--muted);font-weight:600;text-align:right}
+.sat-mini a.buy{display:block;text-align:center;text-decoration:none;background:var(--void);color:var(--ivory);font-weight:700;font-size:0.78rem;padding:0.7rem;border-radius:10px;transition:opacity .3s}
+.sat-mini a.buy:hover{opacity:.85}
+.sat-mini.giant{border:1.5px solid var(--pulse)}
+.sat-mini.giant .sat-tagline{position:absolute;top:10px;left:10px;z-index:2;font-size:0.56rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--void);background:var(--signal);padding:3px 9px;border-radius:99px}
+
+.steps-sec{padding:5rem var(--px);border-bottom:1px solid var(--border-light);background:var(--ivory)}
+.steps-inner{max-width:var(--max-w);margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+@media(max-width:880px){.steps-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps-grid{grid-template-columns:1fr}}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-n{width:34px;height:34px;border-radius:50%;background:var(--pulse);color:#fff;font-weight:800;font-size:0.95rem;display:flex;align-items:center;justify-content:center;flex:none}
+.step b{display:block;font-size:1rem;font-weight:800;margin-bottom:0.3rem}
+.step p{font-size:0.82rem;color:var(--muted)}
+
+.faq{padding:5rem var(--px);background:var(--white);border-bottom:1px solid var(--border-light)}
+.faq-inner{max-width:760px;margin:0 auto}
+.faq-list{display:flex;flex-direction:column;gap:0.7rem}
+.faq-list details{background:var(--ivory);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem}
+.faq-list summary{font-weight:700;font-size:0.95rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font-size:1.4rem;font-weight:400;color:var(--pulse);transition:transform .3s;flex:none}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list details p{font-size:0.86rem;color:var(--muted);margin-top:0.8rem}
+
+.final{position:relative;padding:6rem var(--px);background:radial-gradient(120% 130% at 50% 0%,#161630,#0B0B14 60%,#080810);text-align:center;overflow:hidden}
+.final .stars{position:absolute;inset:0}
+.final-inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+.final h2{font-size:clamp(1.9rem,4vw,3rem);color:var(--ivory);line-height:1.08;margin-bottom:1rem}
+.final h2 em{color:var(--pulse-soft)}
+.final p{color:rgba(245,245,240,.62);font-size:1rem;margin-bottom:2rem;max-width:46ch;margin-inline:auto}
+.final-trust{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:0.78rem;color:rgba(245,245,240,.5);font-weight:600;margin-top:1.4rem}
+.final-trust .ico{color:var(--signal);width:15px;height:15px}
+
+.footer{padding:2.5rem var(--px);background:var(--void)}
+.footer-inner{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+.footer .brand{font-size:1rem}
+.footer-inner>span:last-child{font-size:0.74rem;color:rgba(245,245,240,.4);font-weight:500}
+
+/* ===== TERRA (pianeta strumento Lead Agent) ===== */
+.terra{padding:3rem var(--px) 5rem;background:radial-gradient(130% 120% at 20% 0%,#0E1A28,#0A0A0A);color:var(--ivory);border-bottom:1px solid rgba(245,245,240,.06);position:relative;overflow:hidden}
+.terra .stars{position:absolute;inset:0}
+.terra-inner{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:center}
+@media(max-width:880px){.terra-inner{grid-template-columns:1fr;gap:2.5rem}.terra-visual{order:-1}}
+.terra-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:280px}
+.terra-planet{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FDCEF,#3B7FB5 50%,#1A4E7A);box-shadow:0 0 60px rgba(90,170,220,.5),inset -12px -12px 40px rgba(5,15,30,.5);position:relative;overflow:hidden}
+.terra-planet::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 62% 60%,rgba(200,255,87,.5) 0 18%,transparent 20%),radial-gradient(circle at 32% 42%,rgba(200,255,87,.42) 0 13%,transparent 15%),radial-gradient(circle at 50% 80%,rgba(200,255,87,.38) 0 11%,transparent 13%),radial-gradient(circle at 75% 30%,rgba(200,255,87,.3) 0 8%,transparent 10%)}
+.terra-cloud{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);filter:blur(3px)}
+.terra-moons{position:absolute;inset:-28px;border:1px dashed rgba(245,245,240,.18);border-radius:50%}
+.terra-moons::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#ECECE5;top:-6px;left:50%;margin-left:-5.5px;box-shadow:0 0 10px rgba(255,255,255,.5)}
+.terra-info .badge-live{margin-bottom:1.2rem}
+.terra-info h2{font-size:clamp(2rem,4vw,3rem);color:var(--ivory);letter-spacing:-0.03em;margin-bottom:0.4rem}
+.terra-sub{font-size:1.05rem;font-style:italic;color:#7FD4E8;font-weight:600;margin-bottom:1rem}
+.terra-info>p{color:rgba(245,245,240,.65);font-size:0.95rem;margin-bottom:1.5rem;max-width:54ch}
+.terra-flow{display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.8rem}
+.terra-flow div{display:flex;gap:11px;align-items:flex-start;font-size:0.86rem;color:rgba(245,245,240,.85)}
+.terra-flow .fn{width:22px;height:22px;border-radius:50%;background:rgba(127,212,232,.18);border:1.5px solid #7FD4E8;color:#7FD4E8;font-size:0.66rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.terra-foot{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.terra-price{font-size:0.85rem;color:rgba(245,245,240,.6)}
+.terra-price b{font-size:1.8rem;font-weight:900;color:var(--ivory);letter-spacing:-0.02em;display:block;line-height:1}
+.terra-info a.buy{background:#7FD4E8;color:var(--void);text-decoration:none;font-weight:800;font-size:0.92rem;padding:1rem 1.9rem;border-radius:12px;transition:transform .3s,opacity .3s}
+.terra-info a.buy:hover{transform:translateY(-2px);opacity:.92}
+
+/* ===== GIOVE (pianeta servizi) ===== */
+.giove{padding:5rem var(--px);background:radial-gradient(130% 120% at 80% 0%,#16162E,#0A0A0A);color:var(--ivory);border-bottom:1px solid rgba(245,245,240,.06);position:relative;overflow:hidden}
+.giove .stars{position:absolute;inset:0}
+.giove-inner{position:relative;z-index:2;max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+@media(max-width:880px){.giove-inner{grid-template-columns:1fr;gap:2.5rem}}
+.giove-visual{display:flex;align-items:center;justify-content:center;position:relative;min-height:280px}
+.giove-planet{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C9C7FF,#7B78F0 45%,#3D3B9E);box-shadow:0 0 60px rgba(110,107,255,.6),inset -12px -12px 40px rgba(10,10,20,.5);position:relative;overflow:hidden}
+.giove-planet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(10,10,30,.12) 18px 30px,transparent 30px 46px,rgba(255,255,255,.06) 46px 56px)}
+.giove-spot{position:absolute;width:48px;height:34px;border-radius:50%;background:rgba(200,255,87,.5);top:54%;left:28%;filter:blur(2px)}
+.giove-moons{position:absolute;inset:-30px;border:1px dashed rgba(245,245,240,.18);border-radius:50%}
+.giove-moons::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--signal);top:-6px;left:50%;margin-left:-6px;box-shadow:0 0 12px rgba(200,255,87,.9)}
+.giove-info .badge-live{margin-bottom:1.2rem}
+.giove-info h2{font-size:clamp(2rem,4vw,3rem);color:var(--ivory);letter-spacing:-0.03em;margin-bottom:0.4rem}
+.giove-sub{font-size:1.05rem;font-style:italic;color:var(--pulse-soft);font-weight:600;margin-bottom:1rem}
+.giove-info>p{color:rgba(245,245,240,.65);font-size:0.95rem;margin-bottom:1.5rem;max-width:54ch}
+.giove-services{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 1.2rem;margin-bottom:1.8rem}
+@media(max-width:520px){.giove-services{grid-template-columns:1fr}}
+.giove-services div{display:flex;gap:9px;align-items:center;font-size:0.85rem;color:rgba(245,245,240,.85);font-weight:500}
+.giove-services .ico{color:var(--signal);width:16px;height:16px;flex:none}
+.giove-foot{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.giove-price{font-size:0.85rem;color:rgba(245,245,240,.6)}
+.giove-price b{font-size:1.8rem;font-weight:900;color:var(--ivory);letter-spacing:-0.02em;display:block;line-height:1}
+.giove-info a.buy{background:var(--signal);color:var(--void);text-decoration:none;font-weight:800;font-size:0.92rem;padding:1rem 1.9rem;border-radius:12px;transition:transform .3s,opacity .3s}
+.giove-info a.buy:hover{transform:translateY(-2px);opacity:.92}
+
+/* ===== CHI SIAMO ===== */
+.about{padding:5rem var(--px);background:var(--white);border-bottom:1px solid var(--border-light)}
+.about-inner{max-width:var(--max-w);margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3.5rem}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr;gap:2rem}}
+.about-text .eyebrow{margin-bottom:1rem}
+.about-text h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.1;margin-bottom:1.2rem}
+.about-text p{color:var(--muted);font-size:0.93rem;margin-bottom:1rem}
+.about-text p b{color:var(--void);font-weight:600}
+.founder{display:flex;align-items:center;gap:14px;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.founder-photo{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A6A4FF,#6E6BFF);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.3rem;color:#fff;flex:none}
+.founder-info b{display:block;font-size:0.95rem;font-weight:800}
+.founder-info span{font-size:0.8rem;color:var(--muted)}
+.about-visual{background:radial-gradient(130% 120% at 70% 10%,#1A1A33,#0B0B14);border-radius:18px;padding:2.5rem;position:relative;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+.about-visual .vstar{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.5}
+.about-quote{position:relative;z-index:1;text-align:center}
+.about-quote p{color:var(--ivory);font-size:1.15rem;font-weight:700;line-height:1.4;font-style:italic}
+.about-quote p em{color:var(--pulse-soft)}
+.about-quote span{display:block;margin-top:1rem;font-size:0.75rem;color:rgba(245,245,240,.5);font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--ivory);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;text-align:center}
+.stat .num{font-size:clamp(2.2rem,4vw,3rem);font-weight:900;letter-spacing:-0.03em;color:var(--pulse);line-height:1}
+.stat .lbl{font-size:0.82rem;color:var(--muted);font-weight:600;margin-top:0.5rem}
+
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,16px);background:var(--pulse);color:#fff;padding:0.8rem 1.7rem;border-radius:99px;font-size:0.82rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;z-index:99}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.nsys{position:relative;width:min(400px,82vw);aspect-ratio:1;margin:0 auto}
+.nsun{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2A2A4A,#0A0A0A);display:flex;align-items:center;justify-content:center;color:#F5F5F0;font-weight:800;font-size:.72rem;letter-spacing:-.01em;box-shadow:0 0 0 1px rgba(110,107,255,.3),0 0 50px rgba(110,107,255,.5),inset 0 0 30px rgba(110,107,255,.2)}
+.nsun span{color:#6E6BFF}
+.norb{position:absolute;border:1px solid rgba(245,245,240,.14);border-radius:50%;animation:spin linear infinite}
+.no1{inset:36%;animation-duration:14s}.no2{inset:26%;animation-duration:22s;animation-delay:-9s}.no3{inset:15%;animation-duration:34s;animation-delay:-20s}.no4{inset:3%;animation-duration:52s;animation-delay:-31s}
+.npl{position:absolute;top:0;left:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.npm{width:16px;height:16px;background:radial-gradient(circle at 35% 30%,#B8B0A8,#6E6358)}
+.npv{width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#F5D98B,#D9A441);box-shadow:0 0 16px rgba(217,164,65,.5)}
+.npr{width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#E8845A,#B03A1F);box-shadow:0 0 16px rgba(176,58,31,.5)}
+.npg{width:34px;height:34px;background:radial-gradient(circle at 35% 30%,#F0D0A0,#B8742E);box-shadow:0 0 22px rgba(184,116,46,.5)}
+@media (prefers-reduced-motion:reduce){.norb{animation:none}}
+.hv{width:min(300px,78vw);margin:0 auto;border-radius:26px;overflow:hidden;border:1px solid rgba(245,245,240,.16);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(110,107,255,.25);background:#000;aspect-ratio:9/16}
+.hv video,.pvid video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.hv-cap{font-size:.8rem;color:rgba(245,245,240,.6);margin-top:.9rem;text-align:center}
+.ns{padding:5rem var(--px)}.ns-w{max-width:var(--max-w);margin:0 auto}
+.ns.iv{background:var(--ivory)}.ns.wh{background:#fff}.ns.dk{background:#0A0A0A;color:#F5F5F0}
+.ns h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin-bottom:1rem}
+.ns h2 em{font-style:italic;color:var(--pulse)}
+.ns .sub{font-size:1.05rem;line-height:1.6;color:#6B6B66;max-width:640px}
+.ns.dk .sub{color:rgba(245,245,240,.7)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.2rem}
+.nc{background:#fff;border:1px solid rgba(10,10,10,.07);border-radius:14px;padding:1.6rem}
+.ns.wh .nc{background:var(--ivory)}
+.nc b{display:block;font-size:1.08rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.5rem}
+.nc p{font-size:.95rem;line-height:1.55;color:#6B6B66}
+.nc .n{display:inline-flex;width:34px;height:34px;border-radius:10px;background:rgba(110,107,255,.12);color:var(--pulse);font-weight:800;align-items:center;justify-content:center;margin-bottom:1rem}
+.note{margin-top:1.4rem;border-radius:14px;background:#0A0A0A;color:#F5F5F0;padding:1.4rem 1.6rem;font-size:.98rem;line-height:1.6}
+.note b{color:#C8FF57}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.leg{list-style:none;margin-top:1.6rem;display:grid;gap:.7rem}
+.leg li{display:flex;align-items:center;gap:.8rem;font-size:1.02rem}
+.leg i{width:14px;height:14px;border-radius:50%;flex:none}
+.leg b{font-weight:800}.leg span{color:rgba(245,245,240,.65)}
+.p-mods{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B6B66;margin:.9rem 0 .2rem}
+.nfaq{max-width:760px;margin:2rem auto 0}
+.nfaq details{border-bottom:1px solid rgba(10,10,10,.1);padding:1.1rem 0}
+.nfaq summary{font-weight:800;font-size:1.05rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.nfaq summary::after{content:"+";color:var(--pulse);font-weight:800}
+.nfaq details[open] summary::after{content:"–"}
+.nfaq p{margin-top:.7rem;color:#6B6B66;line-height:1.6;font-size:.98rem}
+.who{display:flex;gap:1.2rem;align-items:flex-start;margin-top:1.8rem}
+.who .av{width:56px;height:56px;border-radius:50%;background:var(--pulse);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex:none}
+.pvid{width:min(300px,78vw);aspect-ratio:9/16;margin:2rem auto 0;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.foot-legal{width:100%;text-align:center;font-size:.72rem;color:rgba(245,245,240,.45);margin-top:1rem;line-height:1.6}
+.foot-legal a{color:rgba(245,245,240,.7)}
+@media(max-width:880px){.g3,.g4,.two{grid-template-columns:1fr}.two{gap:2.2rem;text-align:center}.leg{justify-items:center}.ns{padding:3.6rem var(--px)}.who{flex-direction:column;align-items:center;text-align:center}}
+
+.hero h1{font-size:clamp(2.9rem,7.2vw,5.6rem);line-height:.98;letter-spacing:-.035em}
+.hv{position:relative}.hv-snd{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(10,10,10,.72);color:#F5F5F0;border:1px solid rgba(245,245,240,.25);border-radius:999px;padding:.55rem 1rem;font:700 .78rem Inter,sans-serif;cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+.strip{background:#0A0A0A;color:#F5F5F0;border-top:1px solid rgba(245,245,240,.08);border-bottom:1px solid rgba(245,245,240,.08)}
+.strip-in{max-width:var(--max-w);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:2rem var(--px);gap:1rem;text-align:center}
+.strip b{display:block;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1;color:#C8FF57}
+.strip span{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,245,240,.6)}
+.mq{overflow:hidden;background:#6E6BFF;color:#0A0A0A;padding:.9rem 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 38s linear infinite;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.mq i{font-style:normal;opacity:.45;margin:0 1.1rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.2rem}
+.ba>div{border-radius:18px;padding:2rem}
+.ba .b0{background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.1)}
+.ba .b1{background:#C8FF57;color:#0A0A0A}
+.ba h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:1.1rem;opacity:.7}
+.ba li{list-style:none;font-size:1.15rem;font-weight:700;letter-spacing:-.01em;padding:.55rem 0;border-top:1px solid rgba(128,128,128,.25)}
+.ba .b0 li{color:rgba(245,245,240,.55);text-decoration:line-through;text-decoration-color:rgba(245,245,240,.3)}
+.gal{display:flex;gap:1rem;overflow-x:auto;padding:2rem var(--px) 1rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.gal img{height:min(440px,62vh);aspect-ratio:9/16;border-radius:20px;scroll-snap-align:center;flex:none;box-shadow:0 18px 40px rgba(0,0,0,.25);object-fit:cover}
+.gal::-webkit-scrollbar{display:none}
+.pr{display:grid;grid-template-columns:1fr 1.25fr;gap:1.2rem;margin-top:2.4rem;align-items:stretch}
+.pr>div{border-radius:22px;padding:2.2rem;display:flex;flex-direction:column}
+.pr .p0{background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12)}
+.pr .p1{background:linear-gradient(160deg,#1a1840,#0A0A0A 70%);border:2px solid #C8FF57;box-shadow:0 0 80px rgba(200,255,87,.18);position:relative}
+.pr .tag{position:absolute;top:-14px;left:2rem;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px}
+.pr h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+.pr .eur{font-size:clamp(3rem,8vw,4.6rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:1rem 0 .3rem}
+.pr .eur s{font-size:1.3rem;font-weight:600;opacity:.45;margin-left:.6rem;letter-spacing:0}
+.pr small{color:rgba(245,245,240,.6);font-size:.9rem}
+.pr ul{list-style:none;margin:1.4rem 0 1.8rem;display:grid;gap:.6rem;flex:1}
+.pr li{padding-left:1.6rem;position:relative;font-size:1rem;color:rgba(245,245,240,.85)}
+.pr li::before{content:"";position:absolute;left:0;top:.45em;width:9px;height:9px;border-radius:50%;background:#C8FF57}
+.pr .btn{justify-content:center;width:100%}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(245,245,240,.12);padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:.8rem;color:#F5F5F0;font-size:.85rem;font-weight:700}
+.stick a{background:#C8FF57;color:#0A0A0A;font-weight:800;text-decoration:none;padding:.75rem 1.1rem;border-radius:12px;white-space:nowrap}
+.ns h2{font-size:clamp(2.2rem,5.2vw,3.8rem);letter-spacing:-.03em;line-height:1.02}
+.fin h2{font-size:clamp(2.6rem,7vw,5rem)}
+@media(max-width:880px){.strip-in{grid-template-columns:repeat(2,1fr)}.ba,.pr{grid-template-columns:1fr}.stick{display:flex}body{padding-bottom:70px}}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
+html,body{overflow-x:clip;max-width:100%}.hero,.ns,.strip,.mq,footer{overflow-x:clip}.hero h1{font-size:clamp(2.4rem,7.2vw,5.6rem)}.g3.g4{grid-template-columns:repeat(2,1fr)}@media(max-width:880px){.g3.g4{grid-template-columns:1fr}.nav-right>*:not(.nav-cta){display:none!important}.nav-right{gap:0}.nav-cta{padding:.55rem .9rem;font-size:.8rem;white-space:nowrap}}
+.les{display:grid;grid-template-columns:320px 1fr;gap:3rem;align-items:center}
+.les video{width:100%;aspect-ratio:9/16;border-radius:24px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.25);display:block}
+.les ul{list-style:none;margin:1.4rem 0 0;display:grid;gap:.7rem}
+.les li{padding-left:1.6rem;position:relative;color:#3a3a36;font-size:1.02rem}
+.les li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#6E6BFF}
+.free{display:inline-block;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;margin-bottom:1rem}
+.no1{inset:39%!important}.no2{inset:32%!important}.no3{inset:25%!important}.no4{inset:17%!important}
+.no5{inset:9%;animation-duration:70s;animation-delay:-12s;border-style:dashed}.no6{inset:1%;animation-duration:92s;animation-delay:-50s;border-style:dashed}
+.npt{width:20px;height:20px;background:radial-gradient(circle at 35% 30%,#8FD3C8,#2E7D8C);box-shadow:0 0 16px rgba(46,125,140,.5)}
+.npn{width:24px;height:24px;background:radial-gradient(circle at 35% 30%,#8FA8FF,#3B3FBF);box-shadow:0 0 18px rgba(110,107,255,.6)}
+.leg .soon{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0A0A0A;background:#C8FF57;border-radius:999px;padding:.15rem .5rem;margin-left:.5rem;white-space:nowrap;font-style:normal}
+.leg .sep{margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(245,245,240,.12)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.4rem}
+.tool{border-radius:22px;padding:2.2rem;background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);position:relative;overflow:hidden}
+.tool .orb{width:54px;height:54px;border-radius:50%;margin-bottom:1.4rem}
+.tool h3{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;color:#F5F5F0}
+.tool .what{color:#9c9aff;font-weight:700;font-style:italic;margin:.2rem 0 1rem}
+.tool p{color:rgba(245,245,240,.75);line-height:1.6}
+.tool .tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.3rem}
+.tool .tags span{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.35rem .7rem;border:1px solid rgba(245,245,240,.2);color:rgba(245,245,240,.8)}
+.tool .tags .lime{background:#C8FF57;color:#0A0A0A;border-color:#C8FF57}
+.wl{display:flex;gap:.6rem;margin-top:2rem;max-width:520px}
+.wl input{flex:1;min-width:0;background:rgba(245,245,240,.07);border:1px solid rgba(245,245,240,.2);border-radius:12px;padding:.9rem 1rem;color:#F5F5F0;font:500 1rem Inter,sans-serif}
+.wl button{background:#C8FF57;color:#0A0A0A;border:0;border-radius:12px;padding:.9rem 1.2rem;font:800 .95rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.wlm{color:#C8FF57;font-size:.9rem;margin-top:.8rem;min-height:1.2em}
+@media(max-width:880px){.les{grid-template-columns:1fr;gap:1.8rem}.les video{max-width:300px;margin:0 auto}.tools{grid-template-columns:1fr}}
+.tool .go{display:inline-block;margin-top:1rem;font-weight:800;color:#C8FF57;text-decoration:none;border-bottom:2px solid rgba(200,255,87,.4);padding-bottom:2px}.tool .go:focus-visible{outline:2px solid #C8FF57;outline-offset:3px}</style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <div class="brand">MODUSO<span>.site</span></div>
-      <nav class="menu">
-        <a class="pill" href="allineamento.html">Allineamento</a>
-        <a class="pill" href="titano.html">Titano</a>
-        <a class="pill" href="giove.html">Giove</a>
-        <a class="pill" href="mercurio.html">Mercurio</a>
-        <a class="pill" href="venere.html">Venere</a>
-        <a class="pill" href="marte.html">Marte</a>
-      </nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5C7.5 19.5 4.5 16 4.5 11.5V6z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M8.5 15.5c-2 0-3.5-1.6-3.5-3.5s1.5-3.5 3.5-3.5c3.5 0 3.5 7 7 7 2 0 3.5-1.6 3.5-3.5S17.5 8.5 15.5 8.5c-1.8 0-2.8 1.8-3.5 3.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><line x1="5" y1="3" x2="5" y2="21"/><path d="M5 4h13l-2.5 4L18 12H5"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav">
+  <a href="#top" class="brand">MODUSO<span>.</span></a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#corsi">I corsi</a>
+      
+      <a href="#strumenti">Strumenti</a>
+      <a href='/area-corsi'>Area corsi</a>
     </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div>
-        <h1>Il sito Moduso — pronto per il checkout</h1>
-        <p>
-          Qui trovi le pagine di vendita dei prodotti principali. L’obiettivo è un layout consistente, CTA pulite
-          e link “chiusi” (tutti i percorsi partono da qui e portano alle singole pagine prodotto).
-        </p>
-        <div class="cards">
-          <div class="card">
-            <h3><a href="allineamento.html">Allineamento</a></h3>
-            <p>Il prodotto principale: struttura, disciplina e strumenti per far scalare contenuti e vendita.</p>
-          </div>
-          <div class="card">
-            <h3><a href="titano.html">Titano</a></h3>
-            <p>Reel Script AI: la stanza degli script. Accedi e genera copioni pronti per i tuoi reel.</p>
-          </div>
-          <div class="card">
-            <h3><a href="giove.html">Giove</a></h3>
-            <p>La pagina di vendita già pronta: sarà il benchmark per tono, struttura e coerenza del sito.</p>
-          </div>
-          <div class="card">
-            <h3><a href="mercurio.html">Mercurio</a></h3>
-            <p>Corso dedicato, focalizzato su una singola skill. Pensato per essere acquistato in autonomia.</p>
-          </div>
-          <div class="card">
-            <h3><a href="venere.html">Venere</a></h3>
-            <p>Corso incentrato su una competenza specifica: preciso, pratico e replicabile.</p>
-          </div>
-          <div class="card">
-            <h3><a href="marte.html">Marte</a></h3>
-            <p>L’ultimo pezzo del trio: corso eseguibile, orientato all’output e ai risultati.</p>
-          </div>
-        </div>
+    <a href="#prezzi" class="nav-cta">Tutti e 4 — €199</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="stars" id="stars"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="badge-live">4 corsi online · impari dal telefono</span>
+      <h1>Non un semplice metodo.<br><em>Un sistema SOLARE.</em></h1>
+      <p class="lead">Quattro corsi per girare, montare, pubblicare e usare l'AI con il telefono che hai già. E gli strumenti che ti preparano script e clienti. Impari il sistema una volta — e resta tuo.</p>
+      <div class="hero-actions">
+        <a href="#corsi" class="btn btn-signal">Scopri i 4 corsi</a>
+        <a href="#prezzi" class="btn btn-ghost-light">Tutti e 4 a €199</a>
       </div>
-      <aside class="card">
-        <h3>Nota</h3>
-        <p>
-          Quando approvi, attivo subito GitHub Pages e collego lo stesso menu a Stripe (checkout) come step successivo.
-        </p>
-      </aside>
-    </section>
-  </main>
+      <div class="hero-trust">
+        <div><svg class="ico"><use href="#i-infinity"/></svg>Accesso a vita</div>
+        <div><svg class="ico"><use href="#i-flag"/></svg>102 lezioni pratiche</div>
+        
+      </div>
+    </div>
+    <div>
+      <div class="hv"><video id="hv" muted loop playsinline preload="metadata" poster="media/moduso-presentazione.jpg" src="media/moduso-presentazione.mp4"></video><button class="hv-snd" id="hvs" onclick="var v=document.getElementById('hv');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}this.textContent=v.muted?'Attiva l\'audio':'Togli l\'audio'">Attiva l'audio</button></div>
+      <div class="hv-cap">Cos'è Moduso, in 50 secondi</div>
+    </div>
+  </div>
+</header>
+<section class="strip"><div class="strip-in">
+  <div><b>4</b><span>corsi</span></div><div><b>32</b><span>moduli</span></div><div><b>102</b><span>lezioni</span></div><div><b>37</b><span>video</span></div>
+</div></section>
+</div>
 
-  <footer>
-    <div class="foot">© 2026 Moduso — repo su GitHub Pages</div>
-  </footer>
-</body>
+<section class="ns iv" id="per-chi"><div class="ns-w">
+  <span class="eyebrow rv">Per chi è</span>
+  <h2 class="rv">Hai qualcosa da mostrare. <em>Ti manca il come.</em></h2>
+  <p class="sub rv">Moduso è pensato per quattro situazioni. Se ti riconosci in una, sei nel posto giusto.</p>
+  <div class="g3 g4">
+    <div class="nc rv"><span class="n">1</span><b>Hai un'attività</b><p>Bar, negozio, studio, palestra. Vuoi pubblicare con costanza, senza aspettare ogni volta che qualcuno abbia tempo per te.</p></div>
+    <div class="nc rv"><span class="n">2</span><b>Sei un professionista</b><p>Vuoi far vedere come lavori ed essere trovato da chi cerca proprio quello che fai.</p></div>
+    <div class="nc rv"><span class="n">3</span><b>Vuoi iniziare</b><p>Ti piace creare contenuti e vuoi basi solide, in ordine, invece di mille tutorial sparsi.</p></div>
+    <div class="nc rv"><span class="n">4</span><b>Viaggi e vuoi raccontarlo</b><p>Vuoi tornare con un reportage di viaggio fatto bene: riprese pulite, un montaggio che tiene, una storia da pubblicare.</p></div>
+  </div>
+  <div class="note rv"><b>Cosa non è.</b> Non ti trasforma in un'agenzia e non la sostituisce: per una campagna importante un professionista resta la scelta giusta. Moduso serve per i contenuti di tutti i giorni: pubblicare di più, meglio, quando serve a te.</div>
+</div></section>
+
+<section class="ns dk" id="sistema"><div class="ns-w two">
+  <div class="nsys rv" aria-label="Il Sistema Moduso: quattro corsi e due strumenti in orbita attorno a Moduso">
+    <div class="nsun">MODUSO<span>.</span></div>
+    <div class="norb no1"><i class="npl npm"></i></div>
+    <div class="norb no2"><i class="npl npv"></i></div>
+    <div class="norb no3"><i class="npl npr"></i></div>
+    <div class="norb no4"><i class="npl npg"></i></div>
+    <div class="norb no5"><i class="npl npt"></i></div>
+    <div class="norb no6"><i class="npl npn"></i></div>
+  </div>
+  <div>
+    <span class="eyebrow rv">Il Sistema</span>
+    <h2 class="rv">Quattro corsi, due strumenti. <em>Un sistema.</em></h2>
+    <p class="sub rv">I corsi ti insegnano a fare. Gli strumenti fanno una parte del lavoro con te. Prendi solo quello che ti serve adesso.</p>
+    <ul class="leg rv">
+      <li><i style="background:#B8B0A8"></i><b>Mercurio</b><span>giri con lo smartphone</span></li>
+      <li><i style="background:#F5D98B"></i><b>Venere</b><span>monti il video</span></li>
+      <li><i style="background:#E8845A"></i><b>Marte</b><span>pubblichi e sponsorizzi</span></li>
+      <li><i style="background:#F0D0A0"></i><b>Giove</b><span>moltiplichi con l'AI</span></li>
+      <li class="sep"><i style="background:#8FD3C8"></i><b>Terra</b><span>trovi clienti</span><em class="soon">in arrivo</em></li>
+      <li><i style="background:#8FA8FF"></i><b>Nettuno</b><span>script e riprese</span><em class="soon">in arrivo</em></li>
+    </ul>
+  </div>
+</div></section>
+<section class="planets" id="corsi">
+  <div class="planets-inner">
+    <div class="sec-head rv">
+      <span class="eyebrow rv">I corsi</span>
+      <h2 class="rv">Scegli da dove <em>partire.</em></h2>
+      <p class="rv" style="max-width:640px;margin:0 auto 0;color:#6B6B66;line-height:1.6">Ogni corso si compra una volta e resta tuo. Dentro trovi le lezioni scritte, un video per ogni modulo e un esercizio finale. <b style="color:#0A0A0A">Ogni corso ha una lezione gratis da guardare: apri la scheda.</b></p>
+    </div>
+    <div class="planet-grid">
+      <div class="planet-card rv">
+        <div class="planet-visual">
+          <span class="vstar" style="top:20%;left:25%"></span><span class="vstar" style="top:60%;left:75%"></span><span class="vstar" style="top:35%;left:60%"></span>
+          <div class="pv-ring"></div>
+          <div class="pv-orb pvm"><div class="pv-moon"></div></div>
+        </div>
+        <div class="planet-body">
+          <div class="p-num">Pianeta 1 · il più vicino al sole</div>
+          <h3>MERCURIO</h3>
+          <div class="p-sub">Riprese pro col tuo smartphone</div>
+          <p>Le riprese che sembrano fatte da un professionista, imparale a fare da solo. Luce, inquadrature, audio e i 4 formati che vendono — con il telefono che hai già in tasca.</p>
+          <div class="p-out"><svg class="ico"><use href="#i-check"/></svg><span>Alla fine: 3 clip pronte da pubblicare</span></div>
+          
+          <div class="p-mods">6 moduli · 23 lezioni · modulo extra iPhone Pro</div>
+          <div class="p-meta"><span class="price">€69</span><small>accesso a vita</small></div>
+        </div>
+        <a class='buy' data-product='mercurio' href='/prodotto-mercurio'>Scopri Mercurio</a><div style="text-align:center;margin:.8rem 0 .3rem;font-size:.8rem;font-weight:700;color:#6E6BFF">▶ Lezione gratis dentro</div>
+      </div>
+      <div class="planet-card rv">
+        <div class="planet-visual">
+          <span class="vstar" style="top:25%;left:70%"></span><span class="vstar" style="top:55%;left:20%"></span><span class="vstar" style="top:70%;left:55%"></span>
+          <div class="pv-ring"></div>
+          <div class="pv-orb pvv"><div class="pv-moon"></div></div>
+        </div>
+        <div class="planet-body">
+          <div class="p-num">Pianeta 2 · il pianeta della bellezza</div>
+          <h3>VENERE</h3>
+          <div class="p-sub">Il montaggio che rende tutto bello</div>
+          <p>Il montaggio è ciò che separa un video amatoriale da uno che ferma il pollice. Ritmo, tagli sul beat, sottotitoli, colore — e la catena di montaggio per sfornare reel in serie, in 20 minuti l'uno.</p>
+          <div class="p-out"><svg class="ico"><use href="#i-check"/></svg><span>Alla fine: il tuo primo reel montato</span></div>
+          
+          <div class="p-mods">9 moduli · 26 lezioni</div>
+          <div class="p-meta"><span class="price">€69</span><small>accesso a vita</small></div>
+        </div>
+        <a class='buy' data-product='venere' href='/prodotto-venere'>Scopri Venere</a><div style="text-align:center;margin:.8rem 0 .3rem;font-size:.8rem;font-weight:700;color:#6E6BFF">▶ Lezione gratis dentro</div>
+      </div>
+      <div class="planet-card rv">
+        <div class="planet-visual">
+          <span class="vstar" style="top:30%;left:30%"></span><span class="vstar" style="top:65%;left:72%"></span><span class="vstar" style="top:20%;left:55%"></span>
+          <div class="pv-ring"></div>
+          <div class="pv-orb pvr"><div class="pv-moon"></div></div>
+        </div>
+        <div class="planet-body">
+          <div class="p-num">Pianeta 3 · il pianeta della conquista</div>
+          <h3>MARTE</h3>
+          <div class="p-sub">Social &amp; Ads: conquista i clienti</div>
+          <p>Un bel video serve se qualcuno lo vede. Qui impari cosa pubblicare, quando, su ogni piattaforma — e a lanciare la tua prima campagna sponsorizzata.</p>
+          <div class="p-out"><svg class="ico"><use href="#i-check"/></svg><span>Alla fine: un calendario e la tua prima campagna</span></div>
+          
+          <div class="p-mods">9 moduli · 27 lezioni</div>
+          <div class="p-meta"><span class="price">€69</span><small>accesso a vita</small></div>
+        </div>
+        <a class='buy' data-product='marte' href='/prodotto-marte'>Scopri Marte</a><div style="text-align:center;margin:.8rem 0 .3rem;font-size:.8rem;font-weight:700;color:#6E6BFF">▶ Lezione gratis dentro</div>
+      </div>
+      <div class="planet-card rv">
+        <div class="planet-visual">
+          <span class="vstar" style="top:30%;left:30%"></span><span class="vstar" style="top:65%;left:72%"></span><span class="vstar" style="top:20%;left:55%"></span>
+          <div class="pv-ring"></div>
+          <div class="pv-orb pvg"><div class="pv-moon"></div></div>
+        </div>
+        <div class="planet-body">
+          <div class="p-num">Pianeta 4 · il pianeta che moltiplica</div>
+          <h3>GIOVE</h3>
+          <div class="p-sub">Foto e video con l'AI: moltiplica i contenuti</div>
+          <p>Hai un prodotto vero e poco tempo. Qui impari a usare l'intelligenza artificiale per creare foto, video e voce partendo da quello che hai già: stesso prodotto, mille ambientazioni, senza rifare ogni volta lo shooting.</p>
+          <div class="p-out"><svg class="ico"><use href="#i-check"/></svg><span>Alla fine: il tuo primo reel misto, riprese vere e AI</span></div>
+          
+          <div class="p-mods">8 moduli · 26 lezioni</div>
+          <div class="p-meta"><span class="price">€69</span><small>accesso a vita</small></div>
+        </div>
+        <a class='buy' data-product='giove' href='/prodotto-giove'>Scopri Giove</a><div style="text-align:center;margin:.8rem 0 .3rem;font-size:.8rem;font-weight:700;color:#6E6BFF">▶ Lezione gratis dentro</div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;font-size:0.95rem;color:var(--muted)" class="rv">Li vuoi tutti e quattro? <a href="#prezzi" style="color:var(--pulse);font-weight:700;text-decoration:none">Con l'Allineamento risparmi €77 rispetto ai corsi singoli →</a></p>
+  </div>
+</section>
+<section class="ns dk" id="strumenti"><div class="ns-w">
+  <span class="eyebrow rv">Gli strumenti</span>
+  <h2 class="rv">Non solo corsi. <em>Strumenti che lavorano con te.</em></h2>
+  <p class="sub rv">Due strumenti in abbonamento, per chi vuole andare più veloce. Entri con lo stesso account dei corsi. Gli abbonamenti aprono a breve: lascia la tua email e ti avvisiamo.</p>
+  <div class="tools">
+    <div class="tool rv"><div class="orb npn"></div><h3>NETTUNO</h3><div class="what">Reel Script</div>
+      <p>Racconti la tua attività e il prodotto da mostrare. Ricevi tre idee video di tipo diverso, prese da quello che funziona su TikTok, scegli l'apertura e hai lo script: parlato battuta per battuta, regia scena per scena, montaggio e testo del post.</p>
+      <div class="tags"><span class="lime">9,90 € al mese · 10 reel</span><span>19,90 € al mese · 30 reel</span></div>
+      <a class="go" href="/nettuno">Apri Nettuno →</a></div>
+    <div class="tool rv"><div class="orb npt"></div><h3>TERRA</h3><div class="what">Lead Agent</div>
+      <p>Dici cosa vendi e chi cerchi. Terra trova 20 attività reali su Google Maps a ricerca. Su quelle che ti interessano chiedi l'analisi: punteggio, stima della dimensione e dossier per presentarti. Per chi vende ad altre aziende e per chi crea contenuti e cerca clienti.</p>
+      <div class="tags"><span class="lime">29 € al mese · 60 analisi</span><span>Pro 99 € al mese · senza limiti</span></div>
+      <a class="go" href="/terra">Apri Terra →</a></div>
+  </div>
+  <form class="wl rv" name="avvisami" method="POST" data-netlify="true" onsubmit="event.preventDefault();var f=this,m=document.getElementById('wlm');fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;m.textContent='Fatto. Ti scriviamo appena aprono gli abbonamenti.';f.reset()}).catch(function(){m.textContent='Non è partita. Scrivici a info@moduso.it'})"><input type="hidden" name="form-name" value="avvisami"><input type="email" name="email" required placeholder="La tua email" aria-label="La tua email"><button>Avvisami</button></form>
+  <div class="wlm" id="wlm" role="status"></div>
+</div></section>
+<section class="ns iv" style="padding-left:0;padding-right:0"><div class="ns-w" style="padding:0 var(--px)">
+  <span class="eyebrow rv">Guarda dentro</span>
+  <h2 class="rv">Ogni modulo ha <em>il suo video.</em></h2>
+  <p class="sub rv">Alcune copertine dei video che trovi nei corsi. Scorri.</p>
+</div><div class="gal"><img loading="lazy" src="media/g1.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g2.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g3.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g4.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g5.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g6.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g7.jpg" alt="Copertina di un video del corso"><img loading="lazy" src="media/g8.jpg" alt="Copertina di un video del corso"></div></section>
+
+<section class="ns dk" id="prezzi"><div class="ns-w">
+  <span class="eyebrow rv" id="allineamento">Prezzi</span>
+  <h2 class="rv">Un pianeta, <em>o tutto il Sistema.</em></h2>
+  <p class="sub rv">Paghi una volta. Niente abbonamento: il corso resta tuo.</p>
+  <div class="pr">
+    <div class="p0 rv"><h3>Un corso</h3><div class="eur">€69</div><small>a scelta tra i quattro</small>
+      <ul><li>Tutte le lezioni e i video del corso</li><li>Quiz ed esercizio finale</li><li>Accesso senza scadenza</li><li>Aggiornamenti inclusi</li></ul>
+      <a href="#corsi" class="btn btn-ghost-light">Scegli il corso</a></div>
+    <div class="p1 rv"><span class="tag">Risparmi €77</span><h3>Allineamento · tutti e 4</h3><div class="eur">€199<s>€276</s></div><small>Mercurio, Venere, Marte e Giove</small>
+      <ul><li>4 corsi · 32 moduli · 102 lezioni · 37 video</li><li>Il percorso completo: giri, monti, pubblichi, moltiplichi</li><li>Accesso senza scadenza</li><li>Aggiornamenti inclusi</li></ul>
+      <a href='/prodotto-allineamento' class="btn btn-signal">Voglio tutti e 4 — €199</a></div>
+  </div>
+</div></section>
+<section class="ns iv" id="chi-siamo"><div class="ns-w" style="max-width:820px">
+  <span class="eyebrow rv">Cos'è Moduso</span>
+  <h2 class="rv">Un posto dove <em>si impara facendo.</em></h2>
+  <p class="sub rv" style="max-width:none">Moduso non è un personaggio da seguire: è un sistema. Corsi brevi e ordinati, costruiti sul lavoro di chi produce video e contenuti ogni giorno, pensati per essere messi in pratica il giorno stesso.</p>
+  <p class="sub rv" style="max-width:none;margin-top:1rem;font-weight:700;color:#0A0A0A">«Ogni attività merita di farsi vedere.»</p>
+</div></section>
+<section class="ns wh" id="faq"><div class="ns-w" style="text-align:center"><span class="eyebrow rv">Domande</span><h2 class="rv">Prima di <em>scegliere.</em></h2><div class="nfaq" style="text-align:left"><details class="rv"><summary>Parto da zero, va bene?</summary><p>Sì, è pensato per questo. Si lavora una cosa alla volta e ogni termine tecnico viene spiegato. Se sai fare una foto con il telefono, puoi partire.</p></details><details class="rv"><summary>Mi serve attrezzatura?</summary><p>No. Tutto il percorso si fa con lo smartphone che hai già.</p></details><details class="rv"><summary>Ho un telefono Android, va bene lo stesso?</summary><p>I principi di ripresa, luce e audio valgono per qualsiasi smartphone. Gli esempi a schermo e i nomi dei menu sono quelli di iPhone, quindi su Android alcune impostazioni le troverai con nomi diversi.</p></details><details class="rv"><summary>Quanto tempo serve?</summary><p>Qualche ora per corso, più la pratica sul tuo lavoro. Vai al tuo ritmo: l'accesso non scade.</p></details><details class="rv"><summary>Come entro nel corso dopo l'acquisto?</summary><p>Ricevi un'email, crei il tuo account e accedi all'area corsi con email e password, dal computer o dal telefono.</p></details><details class="rv"><summary>In Giove l'AI sostituisce le riprese vere?</summary><p>No. Si parte sempre da foto e video reali del tuo prodotto: l'AI serve a cambiare scena, moltiplicare le varianti e aggiungere la voce. Un modulo intero spiega cosa va dichiarato.</p></details></div></div></section>
+<section class="ns dk fin" style="text-align:center"><div class="ns-w">
+  <h2 class="rv">Scegli il primo <em>pianeta.</em></h2>
+  <p class="sub rv" style="margin:0 auto 1.8rem">Un corso alla volta, oppure tutti e quattro insieme.</p>
+  <div class="hero-actions rv" style="justify-content:center"><a href="#corsi" class="btn btn-ghost-light">Vedi i 4 corsi</a><a href='/prodotto-allineamento' class="btn btn-signal">Tutti e 4 — €199</a></div>
+</div></section>
+<div class="stick"><span>4 corsi · accesso a vita</span><a href="#prezzi">Tutti e 4 — €199</a></div>
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="brand">MODUSO<span>.</span></span>
+    <a href='/area-corsi' style='color:rgba(245,245,240,.7);text-decoration:none;font-size:0.78rem;font-weight:600'>Area corsi</a>
+    <span>© 2026 Sistema Moduso</span><div class="foot-legal">Moduso è un progetto di Giuseppe Ciavarella · Via Santa Chiara 17, 70018 Rutigliano (BA) · P.IVA 08345720724<br><a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a> · <a href="/condizioni">Condizioni di vendita</a> · <a href="/contatti">Contatti</a></div>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* stelle */
+function makeStars(id,n){var c=document.getElementById(id);if(!c)return;for(var i=0;i<n;i++){var s=document.createElement('span');s.className='star';var sz=Math.random()*2+1;s.style.width=sz+'px';s.style.height=sz+'px';s.style.top=Math.random()*100+'%';s.style.left=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';c.appendChild(s);}}
+makeStars('stars',70);makeStars('stars2',50);
+/* contatori animati */
+function animateCount(el){var target=+el.dataset.count;var suffix=el.dataset.suffix||'';var dur=1600;var start=performance.now();function step(now){var p=Math.min((now-start)/dur,1);var ease=1-Math.pow(1-p,3);var val=Math.floor(ease*target);el.textContent=val.toLocaleString('it-IT')+suffix;if(p<1)requestAnimationFrame(step);else el.textContent=target.toLocaleString('it-IT')+suffix;}requestAnimationFrame(step);}
+var countIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);countIO.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('.num[data-count]').forEach(function(el){countIO.observe(el);});
+/* reveal */
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});})();
+/* CTA placeholder */
+var toastT;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2800);}
+document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('href')==='#'){e.preventDefault();toast('Collega qui il link di pagamento: '+a.dataset.product);}});});
+</script>
+<script>(function(){var v=document.getElementById("hv");if(!v||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio>=.6){v.play().catch(function(){})}else{v.pause()}})},{threshold:[0,.6]}).observe(v)})();</script><script>(function(){})();</script></body>
 </html>

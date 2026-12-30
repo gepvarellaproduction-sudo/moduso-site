@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Area corsi · MODUSO</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Moduso"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300..900;1,700..900&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0A0A0A;--ivory:#F5F5F0;--muted:#6B6B66;--pulse:#6E6BFF;--signal:#C8FF57;--px:clamp(1.25rem,5vw,4rem)}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{background:var(--void);color:var(--ivory);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100dvh}
+h1,h2,h3{letter-spacing:-.03em;font-weight:800;line-height:1.05}h1 em,h2 em{font-style:italic;color:#9c9aff}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px var(--px);padding-top:calc(16px + env(safe-area-inset-top));border-bottom:1px solid rgba(245,245,240,.1)}
+.wm{font-weight:900;font-size:1.05rem;letter-spacing:-.02em;text-decoration:none;color:var(--ivory)}.wm i{color:var(--pulse);font-style:normal}
+.top .r{display:flex;gap:1rem;align-items:center}.top a,.top button{font:600 .82rem Inter,sans-serif;color:rgba(245,245,240,.7);text-decoration:none;background:none;border:0;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:2.6rem var(--px) 4rem}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9c9aff;margin-bottom:.9rem}
+.demo{background:var(--signal);color:var(--void);font-weight:700;font-size:.82rem;text-align:center;padding:.5rem 1rem}
+/* accesso */
+.card{max-width:440px;margin:1rem auto 0;background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);border-radius:22px;padding:2rem}
+.card h1{font-size:clamp(1.8rem,6vw,2.4rem);margin-bottom:.5rem}.card p.s{color:rgba(245,245,240,.65);margin-bottom:1.4rem}
+label{display:block;font-size:.78rem;font-weight:700;margin:.9rem 0 .35rem;color:rgba(245,245,240,.8)}
+input{width:100%;background:rgba(245,245,240,.07);border:1px solid rgba(245,245,240,.2);border-radius:12px;padding:.9rem 1rem;color:var(--ivory);font:500 16px Inter,sans-serif}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pulse);outline-offset:2px}
+.btn{display:block;width:100%;text-align:center;font:800 1rem Inter,sans-serif;padding:1rem;border-radius:12px;border:0;background:var(--signal);color:var(--void);cursor:pointer;margin-top:1.4rem;text-decoration:none}
+.btn[disabled]{opacity:.6}
+.err{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.4);color:#ffb3b3;border-radius:12px;padding:.8rem 1rem;font-size:.9rem;margin-top:1rem}
+.ok{background:rgba(200,255,87,.1);border:1px solid rgba(200,255,87,.4);color:var(--signal);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;margin-top:1rem}
+.links{margin-top:1.2rem;font-size:.88rem;color:rgba(245,245,240,.6);display:grid;gap:.4rem;text-align:center}.links a{color:#9c9aff;font-weight:700;cursor:pointer}
+/* libreria */
+.lib h1{font-size:clamp(2.2rem,7vw,3.6rem)}.lib .who{color:rgba(245,245,240,.6);margin-top:.5rem;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.c{background:rgba(245,245,240,.05);border:1px solid rgba(245,245,240,.12);border-radius:20px;padding:1.5rem;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit}
+.c .pl{width:54px;height:54px;border-radius:50%;margin-bottom:1.1rem}
+.c b{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}.c span.sub{font-size:.86rem;color:rgba(245,245,240,.6);flex:1;margin:.2rem 0 1rem}
+.bar{height:5px;border-radius:99px;background:rgba(245,245,240,.12);overflow:hidden;margin-bottom:1rem}.bar i{display:block;height:100%;width:0;background:var(--signal)}
+.c .go{display:block;text-align:center;font-weight:800;font-size:.92rem;padding:.8rem;border-radius:11px;background:var(--signal);color:var(--void);border:0;cursor:pointer;text-decoration:none;width:100%}
+.c.locked{opacity:.75}.c.locked .go{background:transparent;color:var(--ivory);border:1px solid rgba(245,245,240,.25)}.c.locked .bar{display:none}
+.inst{margin-top:1.6rem;border:1px solid rgba(245,245,240,.12);border-radius:20px;padding:1.5rem}
+.inst h2{font-size:1.2rem;margin-bottom:.4rem}.inst p{color:rgba(245,245,240,.65);font-size:.92rem}
+.inst ol{margin:1rem 0 0 1.2rem;display:grid;gap:.4rem;font-size:.95rem}
+.tabs{display:flex;gap:.5rem;margin-top:1rem}.tabs button{font:700 .82rem Inter,sans-serif;padding:.5rem .9rem;border-radius:999px;border:1px solid rgba(245,245,240,.2);background:none;color:var(--ivory);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ivory);color:var(--void)}
+/* corso */
+.viewer{position:fixed;inset:0;background:var(--void);display:none;flex-direction:column;z-index:50}.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:1rem;padding:12px var(--px);padding-top:calc(12px + env(safe-area-inset-top));border-bottom:1px solid rgba(245,245,240,.1)}
+.vbar button{font:700 .88rem Inter,sans-serif;background:none;border:0;color:var(--ivory);cursor:pointer}.vbar b{font-weight:800}
+.viewer iframe{flex:1;border:0;width:100%;background:#fff}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="demo hidden" id="demo">Anteprima: accesso simulato, tutti i corsi aperti. Online servirà l'account.</div>
+<header class="top"><a class="wm" href="/">MODUSO<i>.</i></a><div class="r"><a href="/">Sito</a><button id="logout" class="hidden">Esci</button></div></header>
+
+<main class="wrap">
+  <section id="v-loading" class="card"><p class="s" style="margin:0">Un attimo…</p></section>
+
+  <section id="v-auth" class="card hidden">
+    <p class="eyebrow">Area corsi</p>
+    <h1 id="a-title">Accedi ai tuoi <em>corsi.</em></h1>
+    <p class="s" id="a-sub">Entra con la tua email e la tua password.</p>
+    <form id="form" novalidate>
+      <div id="f-name" class="hidden"><label for="fullname">Nome e cognome</label><input id="fullname" autocomplete="name"></div>
+      <div id="f-email"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email"></div>
+      <div id="f-pass"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+      <button class="btn" id="submit">Accedi</button>
+    </form>
+    <div id="a-err" class="err hidden" role="alert"></div><div id="a-ok" class="ok hidden" role="status"></div>
+    <div class="links"><span id="l-switch"></span><span id="l-forgot"><a data-mode="forgot">Password dimenticata?</a></span></div>
+  </section>
+
+  <section id="v-lib" class="lib hidden">
+    <p class="eyebrow">Area corsi</p>
+    <h1>I tuoi <em>pianeti.</em></h1>
+    <p class="who" id="who"></p>
+    <div class="grid" id="grid"></div>
+    <div class="inst" id="inst">
+      <h2>Metti Moduso sul telefono</h2>
+      <p>Aggiungi l'area corsi alla schermata Home: si apre come un'app e resti collegato, senza cercare il sito ogni volta.</p>
+      <div class="tabs"><button id="t-ios" aria-pressed="true">iPhone</button><button id="t-and" aria-pressed="false">Android</button></div>
+      <ol id="o-ios"><li>Apri questa pagina in <b>Safari</b>.</li><li>Tocca <b>Condividi</b> (il quadrato con la freccia in su).</li><li>Scegli <b>Aggiungi alla schermata Home</b>, poi <b>Aggiungi</b>.</li></ol>
+      <ol id="o-and" class="hidden"><li>Apri questa pagina in <b>Chrome</b>.</li><li>Tocca i <b>tre puntini</b> in alto a destra.</li><li>Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>.</li></ol>
+      <button class="btn hidden" id="install" style="max-width:260px">Installa adesso</button>
+    </div>
+  </section>
+</main>
+
+<div class="viewer" id="viewer"><div class="vbar"><button id="back">← I tuoi corsi</button><b id="vname"></b></div><iframe id="frame" title="Corso"></iframe></div>
+
+<script type="module">
+const CFG={
+  url:'https://fqymxbutjwocijusyfkz.supabase.co',
+  key:'sb_publishable_gTbeK06-CqR2S52_l9IEOg_R7EXvQp3',
+  bucket:'corsi',
+  media:'',            // cartella dei video: '' = accanto a questa pagina
+  support:'info@moduso.it'
+};
+const CORSI={
+  mercurio:{name:'Mercurio',sub:'Riprese pro col tuo smartphone',c1:'#B8B0A8',c2:'#6E6358',n:23},
+  venere:{name:'Venere',sub:'Il montaggio che rende tutto bello',c1:'#F5D98B',c2:'#D9A441',n:26},
+  marte:{name:'Marte',sub:'Social & Ads',c1:'#E8845A',c2:'#B03A1F',n:27},
+  giove:{name:'Giove',sub:"Foto e video con l'AI",c1:'#F0D0A0',c2:'#B8742E',n:26}
+};
+const $=id=>document.getElementById(id);
+const LIVE=/(^|\.)moduso\.it$|netlify\.app$/.test(location.hostname) && !/[?&]demo/.test(location.search);
+const views=['loading','auth','lib'];
+const show=v=>views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
+let sb=null,mode='login';
+
+function setMode(m){
+  mode=m;$('a-err').classList.add('hidden');$('a-ok').classList.add('hidden');
+  $('f-name').classList.toggle('hidden',m!=='signup');$('f-email').classList.toggle('hidden',m==='newpass');$('f-pass').classList.toggle('hidden',m==='forgot');
+  const T={login:['Accedi ai tuoi <em>corsi.</em>','Entra con la tua email e la tua password.','Accedi'],
+    signup:['Crea il tuo <em>accesso.</em>',"Usa l'email con cui hai acquistato e scegli una password.",'Crea account'],
+    forgot:['Password <em>dimenticata.</em>','Scrivi la tua email: ti mandiamo un link per sceglierne una nuova.','Mandami il link'],
+    newpass:['Scegli una <em>nuova password.</em>','Almeno 8 caratteri.','Salva la password']}[m];
+  $('a-title').innerHTML=T[0];$('a-sub').textContent=T[1];$('submit').textContent=T[2];
+  $('password').autocomplete=(m==='login'?'current-password':'new-password');
+  $('l-switch').innerHTML=m==='login'?'Primo accesso? <a data-mode="signup">Crea il tuo account</a>':'<a data-mode="login">Torna ad accedere</a>';
+  $('l-forgot').classList.toggle('hidden',m!=='login');
+}
+document.addEventListener('click',e=>{const m=e.target.dataset&&e.target.dataset.mode;if(m)setMode(m)});
+const fail=t=>{$('a-err').textContent=t;$('a-err').classList.remove('hidden')};
+const good=t=>{$('a-ok').textContent=t;$('a-ok').classList.remove('hidden')};
+
+function progress(slug){ // i corsi salvano le lezioni completate sul dispositivo
+  try{const n=CORSI[slug].n;let d=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.toLowerCase().includes(slug)){try{const v=JSON.parse(localStorage.getItem(k));d=Math.max(d,Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.values(v).filter(Boolean).length:0))}catch(_){}}}return Math.min(100,Math.round(d/n*100))}catch(_){return 0}
+}
+function library(owned,email){
+  $('who').textContent=email?('Accesso a vita · '+email):'';
+  const g=$('grid');g.innerHTML='';
+  Object.keys(CORSI).forEach(slug=>{
+    const c=CORSI[slug],has=owned.includes(slug),el=document.createElement('div');el.className='c'+(has?'':' locked');
+    el.innerHTML=`<div class="pl" style="background:radial-gradient(circle at 35% 30%,${c.c1},${c.c2})"></div><b>${c.name}</b><span class="sub">${c.sub}</span><div class="bar"><i style="width:${has?progress(slug):0}%"></i></div>`;
+    const b=document.createElement(has?'button':'a');b.className='go';b.textContent=has?'Apri il corso':'Scopri il corso';
+    if(has)b.addEventListener('click',()=>openCourse(slug));else b.href='/prodotto-'+slug;
+    el.appendChild(b);g.appendChild(el);
+  });
+  show('lib');
+}
+async function getCourse(slug){
+  if(!LIVE){const r=await fetch('corsi/'+slug+'.html');if(!r.ok)throw 0;return r.text()}
+  const {data,error}=await sb.storage.from(CFG.bucket).download(slug+'/index.html');if(error||!data)throw 0;return data.text();
+}
+async function openCourse(slug){
+  $('vname').textContent=CORSI[slug].name;$('viewer').classList.add('on');
+  const msg=t=>'<!DOCTYPE html><body style="margin:0;background:#0A0A0A;color:#9a9a94;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;font-size:15px">'+t+'</body>';
+  $('frame').srcdoc=msg('Carico il corso…');
+  try{
+    let html=await getCourse(slug);
+    const base=new URL(CFG.media||'./',location.href).href;
+    html=html.replace(/<head>/i,'<head><base href="'+base+'" target="_blank"><style>a.back{display:none!important}</style>').replace(/(Pianeta \d) di 3/gi,'$1 di 4');
+    if(LIVE){ // video protetti: indirizzi firmati, validi 6 ore, solo per chi ha il corso
+      const files=[...new Set(html.match(/video\/[a-z0-9-]+\.(?:mp4|jpg)/g)||[])];
+      if(files.length){const {data}=await sb.storage.from(CFG.bucket).createSignedUrls(files.map(f=>slug+'/'+f),21600);
+        (data||[]).forEach((d,i)=>{if(d&&d.signedUrl)html=html.split('"'+files[i]+'"').join('"'+d.signedUrl+'"')});}
+    }
+    $('frame').srcdoc=html;
+  }catch(_){ $('frame').srcdoc=msg('Corso non disponibile al momento. Scrivici a '+CFG.support) }
+}
+$('back').addEventListener('click',()=>{$('viewer').classList.remove('on');$('frame').srcdoc='';route()});
+
+async function route(){
+  if(!LIVE){$('demo').classList.remove('hidden');library(Object.keys(CORSI),'');return}
+  const {data:{session}}=await sb.auth.getSession();
+  $('logout').classList.toggle('hidden',!session);
+  if(!session){setMode(mode==='newpass'?'newpass':'login');show('auth');return}
+  if(mode==='newpass'){show('auth');return}
+  const {data,error}=await sb.from('course_access').select('course_slug');
+  if(error){setMode('login');show('auth');fail('Non riusciamo a leggere i tuoi corsi. Riprova tra poco.');return}
+  library((data||[]).map(r=>r.course_slug).filter(s=>CORSI[s]),session.user.email);
+}
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();$('a-err').classList.add('hidden');$('a-ok').classList.add('hidden');
+  const email=$('email').value.trim().toLowerCase(),pw=$('password').value;
+  if(mode!=='newpass'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('Scrivi un indirizzo email valido.');
+  if(mode==='signup'&&$('fullname').value.trim().length<2)return fail('Scrivi nome e cognome.');
+  if((mode==='signup'||mode==='newpass')&&pw.length<8)return fail('La password deve avere almeno 8 caratteri.');
+  const b=$('submit'),lbl=b.textContent;b.disabled=true;b.textContent='Un attimo…';
+  try{
+    const here=location.origin+location.pathname;
+    if(mode==='login'){const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)fail(/confirm/i.test(error.message)?'Devi prima confermare la email: controlla la posta, anche lo spam.':'Email o password non corretti.');else await route()}
+    else if(mode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:here,data:{full_name:$('fullname').value.trim()}}});
+      if(error)fail(/already/i.test(error.message)?'Esiste già un account con questa email: accedi.':'Non siamo riusciti a creare l\'account. Riprova.');
+      else if(data.session)await route();else good('Ti abbiamo mandato una email: apri il link per confermare, poi accedi.')}
+    else if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:here});if(error)fail('Non siamo riusciti a mandare la email. Riprova.');else good('Se l\'indirizzo è registrato, tra poco ricevi il link.')}
+    else if(mode==='newpass'){const {error}=await sb.auth.updateUser({password:pw});if(error)fail('Non siamo riusciti a salvare la password. Riprova.');else{mode='login';await route()}}
+  }catch(_){fail('Qualcosa non ha funzionato. Riprova.')}
+  b.disabled=false;b.textContent=lbl;
+});
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();setMode('login');route()});
+// istruzioni di installazione
+const and=/android/i.test(navigator.userAgent);
+const tab=a=>{$('t-ios').setAttribute('aria-pressed',!a);$('t-and').setAttribute('aria-pressed',a);$('o-ios').classList.toggle('hidden',a);$('o-and').classList.toggle('hidden',!a)};
+tab(and);$('t-ios').onclick=()=>tab(false);$('t-and').onclick=()=>tab(true);
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('inst').classList.add('hidden');
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('install').classList.remove('hidden')});
+$('install').onclick=async()=>{if(dp){dp.prompt();dp=null;$('install').classList.add('hidden')}};
+if(LIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// avvio
+(async()=>{
+  try{
+    if(LIVE){const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      sb=m.createClient(CFG.url,CFG.key,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+      sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){setMode('newpass');show('auth')}});}
+    setMode('login');await route();
+  }catch(_){setMode('login');show('auth');fail('Connessione non riuscita. Ricarica la pagina.')}
+})();
+</script>
+</body></html>
