@@ -4,6 +4,7 @@
   var me=document.currentScript,TOOL=me.dataset.tool,NOME=me.dataset.nome,ACC=me.dataset.accent||'#C8FF57',UNITA=me.dataset.unita,AZIONE=me.dataset.azione,API=me.dataset.api||'';
   var CFG={url:'https://fqymxbutjwocijusyfkz.supabase.co',key:'sb_publishable_gTbeK06-CqR2S52_l9IEOg_R7EXvQp3'};
   var LIVE=/(^|\.)moduso\.it$|netlify\.app$/.test(location.hostname)&&!/[?&]demo/.test(location.search);
+  var ATTESA=LIVE&&!/[?&]prova/.test(location.search);
   var real=window.fetch.bind(window),sb=null,pronto,apri;
   var attesa=new Promise(function(r){apri=r});
   var css='.mz{position:fixed;inset:0;z-index:9000;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,sans-serif}.mz[hidden]{display:none}'+
@@ -36,8 +37,13 @@
     ov.append(f);ov.hidden=false}
   function piani(msg){ov.replaceChildren();var d=E('div','b');d.append(E('h2','',NOME+' è in abbonamento'),E('p','',msg||'Il tuo account non ha un piano attivo per questo strumento.'));
     var a=E('a','k','Vedi i piani');a.href='/#strumenti';var x=E('a','l','Esci');x.href='#';x.onclick=function(ev){ev.preventDefault();sb.auth.signOut().then(function(){location.reload()})};d.append(a,x);ov.append(d);ov.hidden=false}
+  function arrivo(){ov.replaceChildren();var f=E('form');f.append(E('h2','',NOME+' è in arrivo'),E('p','','Apriamo il 1° gennaio. Lascia la tua email e ti avvisiamo appena puoi abbonarti.'));
+    var i=E('input');i.type='email';i.required=true;i.autocomplete='email';i.placeholder='La tua email';i.setAttribute('aria-label','La tua email');var b=E('button','','Avvisami'),er=E('div','e');er.setAttribute('role','status');var h=E('a','l','Torna al sito');h.href='/';
+    f.append(i,b,er,h);f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;er.style.color='';real(CFG.url+'/rest/v1/avvisami',{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:i.value.trim().toLowerCase(),origine:TOOL})})
+      .then(function(r){b.disabled=false;if(r.ok||r.status===409){er.style.color=ACC;er.textContent='Fatto. Ti scriviamo appena apriamo.';i.value=''}else er.textContent='Non è partita. Riprova.'},function(){b.disabled=false;er.textContent='Non è partita. Riprova.'})};
+    ov.append(f);ov.hidden=false}
   async function token(){if(!LIVE)return null;await pronto;var s=(await sb.auth.getSession()).data.session;return s?s.access_token:null}
-  async function stato(){if(!LIVE)return;var s=(await sb.auth.getSession()).data.session;if(!s){login();return}
+  async function stato(){if(!LIVE)return;if(ATTESA){arrivo();return}var s=(await sb.auth.getSession()).data.session;if(!s){login();return}
     var p=await sb.from('tool_plans').select('monthly_limit,active_until').eq('tool',TOOL).maybeSingle();
     var pl=p.data;if(!pl||(pl.active_until&&new Date(pl.active_until)<new Date())){piani();return}
     var d=new Date();d.setUTCDate(1);d.setUTCHours(0,0,0,0);
@@ -65,6 +71,6 @@
     var J=function(o){return new Response(JSON.stringify(o),{status:200,headers:{'Content-Type':'application/json'}})};
     return post(MAPPA[url],corpo).then(J,function(e){return new Response(JSON.stringify({error:e.message}),{status:400,headers:{'Content-Type':'application/json'}})})};
   pronto=(async function(){if(document.readyState==='loading')await new Promise(function(r){document.addEventListener('DOMContentLoaded',r)});monta();
-    if(!LIVE)return;try{var m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=m.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});await stato()}
+    if(!LIVE)return;if(ATTESA){arrivo();return}try{var m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=m.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});await stato()}
     catch(_){ov.replaceChildren();var d=E('div','b');d.append(E('h2','','Connessione non riuscita'),E('p','','Ricarica la pagina.'));ov.append(d);ov.hidden=false}})();
 })();

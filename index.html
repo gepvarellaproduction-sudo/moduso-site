@@ -629,18 +629,18 @@ html,body{overflow-x:clip;max-width:100%}.hero,.ns,.strip,.mq,footer{overflow-x:
 <section class="ns dk" id="strumenti"><div class="ns-w">
   <span class="eyebrow rv">Gli strumenti</span>
   <h2 class="rv">Non solo corsi. <em>Strumenti che lavorano con te.</em></h2>
-  <p class="sub rv">Due strumenti in abbonamento, per chi vuole andare più veloce. Entri con lo stesso account dei corsi. Gli abbonamenti aprono a breve: lascia la tua email e ti avvisiamo.</p>
+  <p class="sub rv">Due strumenti in abbonamento, per chi vuole andare più veloce. Entri con lo stesso account dei corsi. Aprono il 1° gennaio: lascia la tua email e ti avvisiamo.</p>
   <div class="tools">
     <div class="tool rv"><div class="orb npn"></div><h3>NETTUNO</h3><div class="what">Reel Script</div>
       <p>Racconti la tua attività e il prodotto da mostrare. Ricevi tre idee video di tipo diverso, prese da quello che funziona su TikTok, scegli l'apertura e hai lo script: parlato battuta per battuta, regia scena per scena, montaggio e testo del post.</p>
       <div class="tags"><span class="lime">9,90 € al mese · 10 reel</span><span>19,90 € al mese · 30 reel</span></div>
-      <a class="go" href="/nettuno">Apri Nettuno →</a></div>
+      <a class="go" href="#" onclick="return mzAvvisa.apri('nettuno')">In arrivo · Avvisami →</a></div>
     <div class="tool rv"><div class="orb npt"></div><h3>TERRA</h3><div class="what">Lead Agent</div>
       <p>Dici cosa vendi e chi cerchi. Terra trova 20 attività reali su Google Maps a ricerca. Su quelle che ti interessano chiedi l'analisi: punteggio, stima della dimensione e dossier per presentarti. Per chi vende ad altre aziende e per chi crea contenuti e cerca clienti.</p>
       <div class="tags"><span class="lime">29 € al mese · 60 analisi</span><span>Pro 99 € al mese · senza limiti</span></div>
-      <a class="go" href="/terra">Apri Terra →</a></div>
+      <a class="go" href="#" onclick="return mzAvvisa.apri('terra')">In arrivo · Avvisami →</a></div>
   </div>
-  <form class="wl rv" name="avvisami" method="POST" data-netlify="true" onsubmit="event.preventDefault();var f=this,m=document.getElementById('wlm');fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()}).then(function(r){if(!r.ok)throw 0;m.textContent='Fatto. Ti scriviamo appena aprono gli abbonamenti.';f.reset()}).catch(function(){m.textContent='Non è partita. Scrivici a info@moduso.it'})"><input type="hidden" name="form-name" value="avvisami"><input type="email" name="email" required placeholder="La tua email" aria-label="La tua email"><button>Avvisami</button></form>
+  <form class="wl rv" onsubmit="event.preventDefault();var f=this,m=document.getElementById('wlm');mzAvvisa.invia(f.email.value,'home').then(function(){m.textContent='Fatto. Ti scriviamo appena apriamo.';f.reset()},function(){m.textContent='Non è partita. Scrivici a info@moduso.it'})"><input type="email" name="email" required placeholder="La tua email" aria-label="La tua email"><button>Avvisami</button></form>
   <div class="wlm" id="wlm" role="status"></div>
 </div></section>
 <section class="ns iv" style="padding-left:0;padding-right:0"><div class="ns-w" style="padding:0 var(--px)">
@@ -661,6 +661,7 @@ html,body{overflow-x:clip;max-width:100%}.hero,.ns,.strip,.mq,footer{overflow-x:
       <ul><li>4 corsi · 32 moduli · 102 lezioni · 37 video</li><li>Il percorso completo: giri, monti, pubblichi, moltiplichi</li><li>Accesso senza scadenza</li><li>Aggiornamenti inclusi</li></ul>
       <a href='/prodotto-allineamento' class="btn btn-signal">Voglio tutti e 4 — €199</a></div>
   </div>
+  <p class="rv" style="text-align:center;margin-top:1.6rem;font-weight:600">In arrivo: apriamo il 1° gennaio. <a href="#" onclick="return mzAvvisa.apri('prezzi')" style="color:inherit;font-weight:800;text-decoration:underline">Avvisami quando si può acquistare</a></p>
 </div></section>
 <section class="ns iv" id="chi-siamo"><div class="ns-w" style="max-width:820px">
   <span class="eyebrow rv">Cos'è Moduso</span>
@@ -704,5 +705,5 @@ function mostra(){b.hidden=!v.paused}
 function avvia(){var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})}
 b.onclick=function(){avvia()};v.addEventListener("click",function(){if(v.paused)avvia();else v.pause()});v.addEventListener("play",mostra);v.addEventListener("pause",mostra);
 if(!("IntersectionObserver" in window)){b.hidden=false;return}
-new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio>=.6){avvia()}else{v.pause()}})},{threshold:[0,.6]}).observe(v)})();</script><script>(function(){})();</script></body>
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio>=.6){avvia()}else{v.pause()}})},{threshold:[0,.6]}).observe(v)})();</script><script>(function(){})();</script><script src="/avvisami.js"></script></body>
 </html>

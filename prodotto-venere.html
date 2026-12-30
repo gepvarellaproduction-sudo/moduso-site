@@ -162,7 +162,7 @@ html,body{overflow-x:clip;max-width:100%}
       <p class="psub">Il montaggio che rende tutto bello.</p>
       <p class="lead">Il montaggio è ciò che separa un video amatoriale da uno che ferma il pollice. Ritmo, tagli sul beat, sottotitoli, colore — e la catena per sfornare reel in serie, in 20 minuti l'uno.</p>
       <div class="phero-cta">
-        <a href="#" onclick="var t=document.getElementById('toast');if(t){t.textContent='Acquisti in apertura a breve. Lascia la tua email in home e ti avvisiamo.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}return false" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">Acquista — €69</a>
+        <a href="#" onclick="return mzAvvisa.apri('venere')" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">In arrivo · Avvisami</a>
         <div class="phero-price"><b>€69</b> · prezzo di lancio fino al 31 gennaio</div>
       </div>
     </div>
@@ -213,10 +213,10 @@ html,body{overflow-x:clip;max-width:100%}
       <div class="stars"></div>
       <div class="pricebox-in">
         <h2>Accedi a Venere</h2>
-        <p>Accesso immediato al corso. Vai al tuo ritmo, l'accesso è per sempre.</p>
+        <p>Apriamo il 1° gennaio. Lascia la tua email e ti avvisiamo appena puoi acquistare. L'accesso è per sempre.</p>
         <div class="big">€69</div>
         <div class="note">Prezzo di lancio fino al 31 gennaio · accesso a vita</div>
-        <div style="max-width:320px;margin:0 auto"><a href="#" onclick="var t=document.getElementById('toast');if(t){t.textContent='Acquisti in apertura a breve. Lascia la tua email in home e ti avvisiamo.';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}return false" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">Acquista — €69</a></div>
+        <div style="max-width:320px;margin:0 auto"><a href="#" onclick="return mzAvvisa.apri('venere')" style="display:inline-flex;align-items:center;justify-content:center;min-width:240px;padding:1rem 1.6rem;border-radius:14px;background:#C8FF57;color:#0A0A0A;font-weight:800;font-size:1rem;text-decoration:none">In arrivo · Avvisami</a></div>
         
       </div>
     </div>
@@ -242,7 +242,7 @@ html,body{overflow-x:clip;max-width:100%}
   </div>
 </section>
 
-<div class="pstick"><span>Venere · prezzo di lancio</span><a href="#acquista">Acquista — €69</a></div>
+<div class="pstick"><span>Venere · prezzo di lancio</span><a href="#" onclick="return mzAvvisa.apri('venere')">In arrivo · Avvisami</a></div>
 <footer class="footer">
   <div class="footer-in">
     <a class='brand' href='/'>MODUSO<span>.</span></a>
@@ -257,5 +257,5 @@ document.querySelectorAll('.stars').forEach(function(el,i){if(!el.id)el.id='st'+
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 </script>
-</body>
+<script src="/avvisami.js"></script></body>
 </html>
