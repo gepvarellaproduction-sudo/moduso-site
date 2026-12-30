@@ -108,6 +108,7 @@ const LIVE=/(^|\.)moduso\.it$|netlify\.app$/.test(location.hostname) && !/[?&]de
 const views=['loading','auth','lib'];
 const show=v=>views.forEach(x=>$('v-'+x).classList.toggle('hidden',x!==v));
 let sb=null,mode='login';
+const REC=/type=recovery/.test(location.hash); // arrivo dal link "password dimenticata"
 
 function setMode(m){
   mode=m;$('a-err').classList.add('hidden');$('a-ok').classList.add('hidden');
@@ -152,6 +153,7 @@ async function openCourse(slug){
     let html=await getCourse(slug);
     const base=new URL(CFG.media||'./',location.href).href;
     html=html.replace(/<head>/i,'<head><base href="'+base+'" target="_blank"><style>a.back{display:none!important}</style>').replace(/(Pianeta \d) di 3/gi,'$1 di 4');
+    html=html.split('"video/mercurio-intro.jpg"').join('"/media/c-mercurio-intro.jpg"'); // copertina pubblica
     if(LIVE){ // video protetti: indirizzi firmati, validi 6 ore, solo per chi ha il corso
       const files=[...new Set(html.match(/video\/[a-z0-9-]+\.(?:mp4|jpg)/g)||[])];
       if(files.length){const {data}=await sb.storage.from(CFG.bucket).createSignedUrls(files.map(f=>slug+'/'+f),21600);
@@ -184,6 +186,7 @@ $('form').addEventListener('submit',async e=>{
     if(mode==='login'){const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)fail(/confirm/i.test(error.message)?'Devi prima confermare la email: controlla la posta, anche lo spam.':'Email o password non corretti.');else await route()}
     else if(mode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:here,data:{full_name:$('fullname').value.trim()}}});
       if(error)fail(/already/i.test(error.message)?'Esiste già un account con questa email: accedi.':'Non siamo riusciti a creare l\'account. Riprova.');
+      else if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)fail('Esiste già un account con questa email: accedi, oppure usa "Password dimenticata".');
       else if(data.session)await route();else good('Ti abbiamo mandato una email: apri il link per confermare, poi accedi.')}
     else if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:here});if(error)fail('Non siamo riusciti a mandare la email. Riprova.');else good('Se l\'indirizzo è registrato, tra poco ricevi il link.')}
     else if(mode==='newpass'){const {error}=await sb.auth.updateUser({password:pw});if(error)fail('Non siamo riusciti a salvare la password. Riprova.');else{mode='login';await route()}}
@@ -205,7 +208,7 @@ if(LIVE&&'serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')
     if(LIVE){const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
       sb=m.createClient(CFG.url,CFG.key,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
       sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){setMode('newpass');show('auth')}});}
-    setMode('login');await route();
+    setMode(REC?'newpass':'login');await route();
   }catch(_){setMode('login');show('auth');fail('Connessione non riuscita. Ricarica la pagina.')}
 })();
 </script>
