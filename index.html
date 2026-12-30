@@ -450,7 +450,7 @@ html,body{overflow-x:clip;max-width:100%}.hero,.ns,.strip,.mq,footer{overflow-x:
 .wl button{background:#C8FF57;color:#0A0A0A;border:0;border-radius:12px;padding:.9rem 1.2rem;font:800 .95rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .wlm{color:#C8FF57;font-size:.9rem;margin-top:.8rem;min-height:1.2em}
 @media(max-width:880px){.les{grid-template-columns:1fr;gap:1.8rem}.les video{max-width:300px;margin:0 auto}.tools{grid-template-columns:1fr}}
-.tool .go{display:inline-block;margin-top:1rem;font-weight:800;color:#C8FF57;text-decoration:none;border-bottom:2px solid rgba(200,255,87,.4);padding-bottom:2px}.tool .go:focus-visible{outline:2px solid #C8FF57;outline-offset:3px}</style>
+.tool .go{display:inline-block;margin-top:1rem;font-weight:800;color:#C8FF57;text-decoration:none;border-bottom:2px solid rgba(200,255,87,.4);padding-bottom:2px}.tool .go:focus-visible{outline:2px solid #C8FF57;outline-offset:3px}.hv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:0;background:#C8FF57;color:#0A0A0A;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.5);padding-left:6px}.hv-play[hidden]{display:none}.hv-play:focus-visible{outline:3px solid #fff;outline-offset:3px}</style>
 </head>
 <body>
 
@@ -495,7 +495,7 @@ html,body{overflow-x:clip;max-width:100%}.hero,.ns,.strip,.mq,footer{overflow-x:
       </div>
     </div>
     <div>
-      <div class="hv"><video id="hv" muted loop playsinline preload="metadata" poster="media/moduso-presentazione.jpg" src="media/moduso-presentazione.mp4"></video><button class="hv-snd" id="hvs" onclick="var v=document.getElementById('hv');v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}this.textContent=v.muted?'Attiva l\'audio':'Togli l\'audio'">Attiva l'audio</button></div>
+      <div class="hv"><video id="hv" muted loop playsinline preload="metadata" poster="media/moduso-presentazione.jpg" src="media/moduso-presentazione.mp4"></video><button class="hv-snd" id="hvs" onclick="var v=document.getElementById('hv');v.muted=!v.muted;if(!v.muted){v.currentTime=0}v.play();this.textContent=v.muted?'Attiva l\'audio':'Togli l\'audio'">Attiva l'audio</button></div>
       <div class="hv-cap">Cos'è Moduso, in 50 secondi</div>
     </div>
   </div>
@@ -699,5 +699,10 @@ document.querySelectorAll('.num[data-count]').forEach(function(el){countIO.obser
 var toastT;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show');},2800);}
 document.querySelectorAll('a.buy').forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('href')==='#'){e.preventDefault();toast('Collega qui il link di pagamento: '+a.dataset.product);}});});
 </script>
-<script>(function(){var v=document.getElementById("hv");if(!v||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio>=.6){v.play().catch(function(){})}else{v.pause()}})},{threshold:[0,.6]}).observe(v)})();</script><script>(function(){})();</script></body>
+<script>(function(){var v=document.getElementById("hv");if(!v)return;var b=document.createElement("button");b.type="button";b.className="hv-play";b.setAttribute("aria-label","Avvia il video di presentazione");b.textContent="\u25B6";b.hidden=true;v.parentNode.appendChild(b);
+function mostra(){b.hidden=!v.paused}
+function avvia(){var p=v.play();if(p&&p.catch)p.catch(function(){b.hidden=false})}
+b.onclick=function(){avvia()};v.addEventListener("click",function(){if(v.paused)avvia();else v.pause()});v.addEventListener("play",mostra);v.addEventListener("pause",mostra);
+if(!("IntersectionObserver" in window)){b.hidden=false;return}
+new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio>=.6){avvia()}else{v.pause()}})},{threshold:[0,.6]}).observe(v)})();</script><script>(function(){})();</script></body>
 </html>
